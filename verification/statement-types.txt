@@ -1,0 +1,3874 @@
+Compiled statement types in the order of verification/statement-map.tsv.
+
+## 1.1  lem:resolvent  lemma
+
+ABCFormal.PaperMeasurableTransfer.measurable_kernel_graph
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  (∀ (x : ℝ), b < x → V x = 0) →
+    ∀ {p : ℂ},
+      0 < p.im →
+        (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0 →
+          ∀ {f : ℝ → ℂ} (hf : Continuous f) (hc : HasCompactSupport f),
+            have F := MeasureTheory.MemLp.toLp f ⋯;
+            ∃ u,
+              (u, p ^ 2 • u + F) ∈ (ABCFormal.PaperGreen.hamiltonian V hv).graph ∧
+                ↑↑u =ᵐ[Twilight.halfLineMeasure] fun x =>
+                  ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y * f y
+
+ABCFormal.PaperMeasurableTransfer.jost_nonreal_ne_zero
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume),
+  MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure →
+    ∀ {b : ℝ},
+      0 < b →
+        (∀ (x : ℝ), b < x → V x = 0) →
+          ∀ {p : ℂ}, 0 < p.im → (p ^ 2).im ≠ 0 → (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0
+
+ABCFormal.PaperMeasurableTransfer.measurable_resolvent_kernel
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  0 < b →
+    (∀ (x : ℝ), b < x → V x = 0) →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ∀ (hz : (p ^ 2).im ≠ 0) {f : ℝ → ℂ} (hf : Continuous f) (hc : HasCompactSupport f),
+            have F := MeasureTheory.MemLp.toLp f ⋯;
+            ↑↑((ABCFormal.OperatorResolvent.halfLineResolvent
+                      (ABCFormal.PaperMeasurableTransfer.realization hv) (p ^ 2) hz)
+                    F) =ᵐ[Twilight.halfLineMeasure]
+              fun x => ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y * f y
+
+ABCFormal.PaperMeasurableTransfer.signed_negative_resolvent_kernel
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  (∀ (x : ℝ), b < x → V x = 0) →
+    ∀ {p : ℂ},
+      0 < p.im →
+        (p ^ 2).im = 0 →
+          (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0 →
+            ∃ R,
+              (∀ (f u : ↥Twilight.HalfLineSpace),
+                  (u, p ^ 2 • u + f) ∈ (ABCFormal.PaperGreen.hamiltonian V hv).graph ↔ u = R f) ∧
+                ∀ (f : ℝ → ℂ) (hf : Continuous f) (hc : HasCompactSupport f),
+                  have F := MeasureTheory.MemLp.toLp f ⋯;
+                  ↑↑(R F) =ᵐ[Twilight.halfLineMeasure] fun x =>
+                    ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y * f y
+
+ABCFormal.PaperMeasurableTransfer.physical_inverse_iff
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  0 < b →
+    (∀ (x : ℝ), b < x → V x = 0) →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ((∃ R,
+              ∀ (f u : ↥Twilight.HalfLineSpace),
+                (u, p ^ 2 • u + f) ∈ (ABCFormal.PaperGreen.hamiltonian V hv).graph ↔ u = R f) ↔
+            (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0)
+
+ABCFormal.PaperMeasurableTransfer.negative_resolvent_kernel
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure)
+  (pos : ∀ᵐ (x : ℝ) ∂Twilight.halfLineMeasure, 0 ≤ V x) {b : ℝ},
+  0 < b →
+    (∀ (x : ℝ), b < x → V x = 0) →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ∀ (hz : (p ^ 2).re < 0) {f : ℝ → ℂ} (hf : Continuous f) (hc : HasCompactSupport f),
+            have F := MeasureTheory.MemLp.toLp f ⋯;
+            ↑↑((ABCFormal.PaperMeasurableTransfer.leftResolvent hv pos hz) F) =ᵐ[Twilight.halfLineMeasure]
+              fun x => ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y * f y
+
+ABCFormal.PaperMeasurableTransfer.measurable_resolvent_kernel_L2
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  0 < b →
+    (∀ (x : ℝ), b < x → V x = 0) →
+      ∀ {p : ℂ},
+        0 < p.im →
+          (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0 →
+            ∃ R,
+              (∀ (f u : ↥Twilight.HalfLineSpace),
+                  (u, p ^ 2 • u + f) ∈ (ABCFormal.PaperGreen.hamiltonian V hv).graph ↔ u = R f) ∧
+                ∀ (g : ↥Twilight.HalfLineSpace),
+                  ↑↑(R g) =ᵐ[Twilight.halfLineMeasure] fun x =>
+                    ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y * ↑↑g y
+
+ABCFormal.KernelDensity.kernel_rep_of_dense
+∀ (R : ↥Twilight.HalfLineSpace →L[ℂ] ↥Twilight.HalfLineSpace) (k : ℝ → ℝ → ℂ),
+  (∀ (x : ℝ), 0 < x → MeasureTheory.MemLp (k x) 2 Twilight.halfLineMeasure) →
+    (∀ (f : ℝ → ℂ) (hf : Continuous f) (hc : HasCompactSupport f),
+        ↑↑(R (MeasureTheory.MemLp.toLp f ⋯)) =ᵐ[Twilight.halfLineMeasure] fun x =>
+          ∫ (y : ℝ) in Set.Ioi 0, k x y * f y) →
+      ∀ (g : ↥Twilight.HalfLineSpace),
+        ↑↑(R g) =ᵐ[Twilight.halfLineMeasure] fun x => ∫ (y : ℝ) in Set.Ioi 0, k x y * ↑↑g y
+
+ABCFormal.PaperMeasurableTransfer.jost_upper_ne_zero
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume),
+  MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure →
+    (∀ᵐ (x : ℝ) ∂Twilight.halfLineMeasure, 0 ≤ V x) →
+      ∀ {b : ℝ},
+        0 < b →
+          (∀ (x : ℝ), b < x → V x = 0) →
+            ∀ {p : ℂ}, 0 < p.im → (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0
+
+ABCFormal.PaperMeasurableTransfer.kernel_exponential_bound
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume) {b : ℝ},
+  (∀ (x : ℝ), b < x → V x = 0) →
+    ∀ {p : ℂ},
+      0 < p.im →
+        (ABCFormal.PaperMeasurableTransfer.jost ⋯ p b).y 0 ≠ 0 →
+          ∃ C,
+            0 < C ∧
+              ∀ (x y : ℝ),
+                0 ≤ x →
+                  0 ≤ y →
+                    ‖ABCFormal.PaperMeasurableTransfer.kernel ⋯ b p x y‖ ≤ C * Real.exp (-p.im * |x - y|)
+
+## 1.2  lem:jump  lemma
+
+ABCFormal.PaperGreen.finite_profile_jump
+∀ {V : ℝ → ℝ},
+  ABCFormal.ProfileTransfer.FiniteProfile V →
+    ∀ {b : ℝ},
+      0 ≤ b →
+        ∃ n s,
+          (∀ (z : ℂ), n.y z 0 = 1 ∧ n.v z 0 = 0) ∧
+            (∀ (z : ℂ), s.y z 0 = 0 ∧ s.v z 0 = 1) ∧
+              ∀ (t : ℝ),
+                t ≠ 0 →
+                  ∀ (x y : ℝ),
+                    (ABCFormal.PaperGreen.kernel n s b (↑t) x y -
+                          ABCFormal.PaperGreen.kernel n s b (-↑t) x y) /
+                        (2 * ↑Real.pi * Complex.I) =
+                      ↑t * s.y (↑t ^ 2) x * s.y (↑t ^ 2) y /
+                        (↑Real.pi * ABCFormal.ProfileCapGreen.wall s b ↑t *
+                          ABCFormal.ProfileCapGreen.wall s b (-↑t))
+
+ABCFormal.PaperMeasurableTransfer.measurable_jump
+∀ {V : ℝ → ℝ} (hV : MeasureTheory.LocallyIntegrable V MeasureTheory.volume) (b : ℝ) {t : ℝ},
+  t ≠ 0 →
+    ∀ (x y : ℝ),
+      have cQ := ⋯;
+      have n := ABCFormal.PaperMeasurableTransfer.column cQ ↑(t ^ 2) (1, 0);
+      have s := ABCFormal.PaperMeasurableTransfer.column cQ ↑(t ^ 2) (0, 1);
+      have G := ABCFormal.PaperGreenAlgebra.ordered n.y s.y (n.slope b) (s.slope b) b;
+      have F := ABCFormal.PaperGreenAlgebra.F (s.y b) (s.slope b);
+      (G (↑t) x y - G (-↑t) x y) / (2 * ↑Real.pi * Complex.I) =
+        ↑t * s.y x * s.y y / (↑Real.pi * F ↑t * F (-↑t))
+
+ABCFormal.PaperMeasurableTransfer.ordered_kernel_meromorphic
+∀ {Q : ℝ → ℝ} (hQ : Continuous Q) (b x y : ℝ) (k : ℂ),
+  MeromorphicAt
+    (fun l =>
+      have n := ABCFormal.PaperMeasurableTransfer.column hQ (l ^ 2) (1, 0);
+      have s := ABCFormal.PaperMeasurableTransfer.column hQ (l ^ 2) (0, 1);
+      ABCFormal.PaperGreenAlgebra.ordered n.y s.y (n.slope b) (s.slope b) b l x y)
+    k
+
+ABCFormal.PaperMeasurableTransfer.physical_kernel_jump
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume) (b : ℝ) {t : ℝ},
+  t ≠ 0 →
+    ∀ (x y : ℝ),
+      have cQ := ⋯;
+      have s := ABCFormal.PaperMeasurableTransfer.column cQ (↑t ^ 2) (0, 1);
+      have F := ABCFormal.PaperGreenAlgebra.F (s.y b) (s.slope b);
+      (ABCFormal.PaperMeasurableTransfer.kernel cQ b (↑t) x y -
+            ABCFormal.PaperMeasurableTransfer.kernel cQ b (-↑t) x y) /
+          (2 * ↑Real.pi * Complex.I) =
+        ↑t * s.y x * s.y y / (↑Real.pi * F ↑t * F (-↑t))
+
+ABCFormal.PaperGreenAlgebra.pair_nonzero
+∀ {n s dn ds : ℂ},
+  n * ds - dn * s = 1 →
+    (starRingEnd ℂ) s = s →
+      (starRingEnd ℂ) ds = ds →
+        ∀ {t : ℝ},
+          t ≠ 0 → ABCFormal.PaperGreenAlgebra.F s ds ↑t ≠ 0 ∧ ABCFormal.PaperGreenAlgebra.F s ds (-↑t) ≠ 0
+
+ABCFormal.PaperMeasurableTransfer.jost_real_ne_zero
+∀ {Q : ℝ → ℝ} (hQ : Continuous Q) (b : ℝ) {t : ℝ},
+  t ≠ 0 → (ABCFormal.PaperMeasurableTransfer.jost hQ (↑t) b).y 0 ≠ 0
+
+## 1.3  lem:stone  lemma
+
+ABCFormal.AbstractStone.evolution_eq_boundary_jump
+∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : InnerProductSpace ℂ X] [inst_2 : CompleteSpace X]
+  {A : ABCFormal.OperatorResolvent.Realization X} (G : ABCFormal.AbstractStone.Generated A) (f g : X)
+  (η : ℕ → ℝ),
+  (∀ (j : ℕ), 0 < η j) →
+    Filter.Tendsto η Filter.atTop (nhds 0) →
+      ∀ (J : ℝ → ℂ),
+        MeasureTheory.Integrable J MeasureTheory.volume →
+          (∀ (R : ℝ),
+              ∃ M,
+                ∀ᶠ (j : ℕ) in Filter.atTop,
+                  ∀ (E : ℝ), |E| ≤ R → ‖ABCFormal.AbstractStone.scalarJump A f g E (η j)‖ ≤ M) →
+            (∀ (E : ℝ),
+                Filter.Tendsto (fun j => ABCFormal.AbstractStone.scalarJump A f g E (η j)) Filter.atTop
+                  (nhds (J E))) →
+              ∀ (t : ℝ),
+                inner ℂ g ((G.U t) f) =
+                  1 / (2 * ↑Real.pi * Complex.I) * ∫ (E : ℝ), Complex.exp (-Complex.I * ↑E * ↑t) * J E
+
+ABCFormal.AbstractStone.fourierInv_dampedMatrixElement
+∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : InnerProductSpace ℂ X] [inst_2 : CompleteSpace X]
+  {A : ABCFormal.OperatorResolvent.Realization X} (G : ABCFormal.AbstractStone.Generated A) (η w : ℝ),
+  0 < η →
+    ∀ (f g : X),
+      FourierTransformInv.fourierInv (ABCFormal.AbstractStone.dampedMatrixElement G η f g) w =
+        -Complex.I * inner ℂ g ((ABCFormal.AbstractStone.resolventJump A (2 * Real.pi * w) η) f)
+
+ABCFormal.MovingEvolution.fourierInv_dampedEvolutionMatrixElement
+∀ (barrier : ABCFormal.MovingEvolution.DirichletFamily) (q eta w : ℝ),
+  0 < eta →
+    ∀ (f g : ↥Twilight.HalfLineSpace),
+      FourierTransformInv.fourierInv
+          (ABCFormal.MovingEvolution.dampedEvolutionMatrixElement barrier q eta f g) w =
+        -Complex.I *
+          inner ℂ g ((ABCFormal.MovingEvolution.actualResolventJump barrier q (2 * Real.pi * w) eta) f)
+
+ABCFormal.MovingEvolution.evolution_eq_boundary_jump
+∀ (B : ABCFormal.MovingEvolution.DirichletFamily) (q : ℝ) (f g : ↥Twilight.HalfLineSpace) (J : ℝ → ℂ),
+  MeasureTheory.Integrable J MeasureTheory.volume →
+    (∀ (R : ℝ),
+        ∃ M,
+          ∀ᶠ (j : ℕ) in Filter.atTop,
+            ∀ (E : ℝ),
+              |E| ≤ R →
+                ‖ABCFormal.MovingEvolution.scalarJump B q f g E (ABCFormal.MovingEvolution.stoneHeight j)‖ ≤
+                  M) →
+      (∀ (E : ℝ),
+          Filter.Tendsto
+            (fun j =>
+              ABCFormal.MovingEvolution.scalarJump B q f g E (ABCFormal.MovingEvolution.stoneHeight j))
+            Filter.atTop (nhds (J E))) →
+        ∀ (t : ℝ),
+          inner ℂ g ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution B q t) f) =
+            1 / (2 * ↑Real.pi * Complex.I) * ∫ (E : ℝ), Complex.exp (-Complex.I * ↑E * ↑t) * J E
+
+ABCFormal.PaperMeasurableTransfer.physical_boundary_jump
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume) (b : ℝ) {E : ℝ},
+  0 < E →
+    ∀ (x y : ℝ),
+      have hQ := ⋯;
+      have t := √E;
+      have s := ABCFormal.PaperMeasurableTransfer.column hQ ↑E (0, 1);
+      have F := ABCFormal.PaperGreenAlgebra.F (s.y b) (s.slope b);
+      Filter.Tendsto
+        (fun v =>
+          (ABCFormal.PaperMeasurableTransfer.kernel hQ b (ABCFormal.MovingBoundary.momentum true v.1 v.2) x
+                y -
+              ABCFormal.PaperMeasurableTransfer.kernel hQ b (ABCFormal.MovingBoundary.momentum false v.1 v.2)
+                x y) /
+            (2 * ↑Real.pi * Complex.I))
+        (nhds (E, 0)) (nhds (↑t * s.y x * s.y y / (↑Real.pi * F ↑t * F (-↑t))))
+
+ABCFormal.PaperMeasurableTransfer.compact_energy_stone
+∀ {V : ℝ → ℝ} (loc : MeasureTheory.LocallyIntegrable V MeasureTheory.volume)
+  (hv : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure) {b : ℝ},
+  0 < b →
+    (∀ (x : ℝ), b < x → V x = 0) →
+      ∀ {f g : ℝ → ℂ} (hf : Continuous f) (cf : HasCompactSupport f) (hg : Continuous g)
+        (cg : HasCompactSupport g) {R : ℝ},
+        0 ≤ R →
+          (∀ (x : ℝ), R ≤ x → f x = 0) →
+            (∀ (x : ℝ), R ≤ x → g x = 0) →
+              ∀ {a d : ℝ},
+                0 < a →
+                  a ≤ d →
+                    Filter.Tendsto
+                      (fun η =>
+                        ∫ (w : ℝ) in a..d,
+                          ABCFormal.MovingEvolution.scalarJump
+                              (ABCFormal.MovingEvolution.DirichletFamily.fixed V hv) 0
+                              (ABCFormal.PaperMeasurableTransfer.compactTestVector hf cf)
+                              (ABCFormal.PaperMeasurableTransfer.compactTestVector hg cg) w η /
+                            (2 * ↑Real.pi * Complex.I))
+                      (nhdsWithin 0 (Set.Ioi 0))
+                      (nhds
+                        (∫ (w : ℝ) in a..d, ABCFormal.PaperMeasurableTransfer.testedDensity loc b R f g w))
+
+## 1.4  lem:domain  lemma
+
+ABCFormal.SobolevDomain.hamiltonian_domain_eq
+∀ (V : ℝ → ℝ) (hV : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure),
+  ↑(ABCFormal.PaperGreen.hamiltonian V hV).domain = ABCFormal.SobolevDomain.H2Dirichlet
+
+ABCFormal.SobolevDomain.hamiltonian_graph_iff
+∀ (V : ℝ → ℝ) (hV : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure)
+  (u y : ↥Twilight.HalfLineSpace),
+  (u, y) ∈ (ABCFormal.PaperGreen.hamiltonian V hV).graph ↔
+    ∃ f f' f'',
+      ABCFormal.SobolevDomain.H2Rep u f f' f'' ∧
+        f 0 = 0 ∧ ↑↑y =ᵐ[Twilight.halfLineMeasure] fun x => -f'' x + ↑(V x) * f x
+
+ABCFormal.SobolevDomain.rep_of_free_closure
+∀ {u y : ↥Twilight.HalfLineSpace},
+  (u, y) ∈ Twilight.dirichletCoreOperator.graph.topologicalClosure →
+    ∃ f f' f'',
+      ABCFormal.SobolevDomain.H2Rep u f f' f'' ∧ f 0 = 0 ∧ ↑↑y =ᵐ[Twilight.halfLineMeasure] fun x => -f'' x
+
+ABCFormal.SobolevDomain.free_graph_of_rep
+∀ {u : ↥Twilight.HalfLineSpace} {f f' f'' : ℝ → ℂ} (h : ABCFormal.SobolevDomain.H2Rep u f f' f''),
+  f 0 = 0 → (u, MeasureTheory.MemLp.toLp (fun x => -f'' x) ⋯) ∈ (Twilight.closedHalfLineHamiltonian 0 0).graph
+
+ABCFormal.SobolevDomain.H2Rep.boundary_unique
+∀ {u : ↥Twilight.HalfLineSpace} {f f' f'' g g' g'' : ℝ → ℂ},
+  ABCFormal.SobolevDomain.H2Rep u f f' f'' → ABCFormal.SobolevDomain.H2Rep u g g' g'' → f 0 = g 0
+
+ABCFormal.SobolevDomain.h2weak_eq
+ABCFormal.SobolevDomain.H2weak = ABCFormal.SobolevDomain.H2
+
+ABCFormal.SobolevDomain.hamiltonian_domain_eq_weak
+∀ (V : ℝ → ℝ) (hV : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure),
+  ↑(ABCFormal.PaperGreen.hamiltonian V hV).domain =
+    {u | u ∈ ABCFormal.SobolevDomain.H2weak ∧ ABCFormal.SobolevDomain.HasBoundaryValue u 0}
+
+## 1.5  lem:spectral-bottom  lemma
+
+ABCFormal.OperatorResolvent.opSpectrum_min
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (A : ABCFormal.OperatorResolvent.Realization E) {e : ℝ},
+  (∀ (u : ↥A.op.domain), e * ‖↑u‖ ^ 2 ≤ (inner ℂ (↑u) (↑A.op u)).re) →
+    ∀ (v : ↥A.op.domain),
+      ↑v ≠ 0 →
+        ↑A.op v = ↑e • ↑v →
+          ↑e ∈ ABCFormal.OperatorResolvent.opSpectrum A.op ∧
+            ∀ z ∈ ABCFormal.OperatorResolvent.opSpectrum A.op, z.im = 0 ∧ e ≤ z.re
+
+ABCFormal.OperatorResolvent.opSpectrum_isLeast
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (A : ABCFormal.OperatorResolvent.Realization E) {e : ℝ},
+  (∀ (u : ↥A.op.domain), e * ‖↑u‖ ^ 2 ≤ (inner ℂ (↑u) (↑A.op u)).re) →
+    ∀ (v : ↥A.op.domain),
+      ↑v ≠ 0 → ↑A.op v = ↑e • ↑v → IsLeast (Complex.re '' ABCFormal.OperatorResolvent.opSpectrum A.op) e
+
+ABCFormal.OperatorResolvent.opSpectrum_ge
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (A : ABCFormal.OperatorResolvent.Realization E) {e : ℝ},
+  (∀ (u : ↥A.op.domain), e * ‖↑u‖ ^ 2 ≤ (inner ℂ (↑u) (↑A.op u)).re) →
+    ∀ {z : ℂ}, z ∈ ABCFormal.OperatorResolvent.opSpectrum A.op → z.im = 0 ∧ e ≤ z.re
+
+ABCFormal.OperatorResolvent.opSpectrum_im
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (A : ABCFormal.OperatorResolvent.Realization E) {z : ℂ},
+  z ∈ ABCFormal.OperatorResolvent.opSpectrum A.op → z.im = 0
+
+ABCFormal.OperatorResolvent.mem_opResolventSet_of_shiftBound
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E]
+  (A : ABCFormal.OperatorResolvent.Realization E) {z : ℂ} {δ : ℝ},
+  0 < δ →
+    ABCFormal.OperatorResolvent.ShiftBound A z δ →
+      ABCFormal.OperatorResolvent.ShiftBound A (star z) δ →
+        z ∈ ABCFormal.OperatorResolvent.opResolventSet A.op
+
+## 2.1  thm:ray  theorem
+
+ABCFormal.whole_cut_of_local_continuity
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E}
+  {t₀ d : ℝ},
+  0 < d →
+    ContinuousOn f (Set.Icc 0 d) →
+      MeasureTheory.IntegrableOn (ABCFormal.weightedCut f t₀) (Set.Ioi d) MeasureTheory.volume →
+        Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.laplaceThreshold f t) Filter.atTop
+          (nhds ((√Real.pi / 2) • f 0))
+
+ABCFormal.Criteria.leading_ne_zero_iff
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {fplus fminus overlap : ℝ → ℂ}
+  {u : ℝ → E},
+  fplus 0 ≠ 0 →
+    fminus 0 ≠ 0 → (ABCFormal.Criteria.leading fplus fminus overlap u ≠ 0 ↔ overlap 0 ≠ 0 ∧ u 0 ≠ 0)
+
+ABCFormal.PaperCriteria.whole_ray_integrable
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {b : ℝ → E} {t₀ t δ : ℝ},
+  0 < δ →
+    t₀ ≤ t →
+      ContinuousOn b (Set.Icc 0 δ) →
+        MeasureTheory.IntegrableOn (ABCFormal.weightedCut b t₀) (Set.Ioi δ) MeasureTheory.volume →
+          MeasureTheory.IntegrableOn (ABCFormal.weightedCut b t) (Set.Ioi 0) MeasureTheory.volume
+
+ABCFormal.PaperThresholdSupplement.local_rank_one_threshold
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {b : ℝ → E}
+  {fp fm J : ℝ → ℂ} {u : ℝ → E} {δ t₀ : ℝ},
+  0 < δ →
+    ContinuousOn b (Set.Icc 0 δ) →
+      MeasureTheory.IntegrableOn (ABCFormal.weightedCut b t₀) (Set.Ioi δ) MeasureTheory.volume →
+        b 0 = ABCFormal.Criteria.factor fp fm J u 0 →
+          fp 0 ≠ 0 →
+            fm 0 ≠ 0 →
+              have C := (√Real.pi / 2) • b 0;
+              (∀ (t : ℝ),
+                  t₀ ≤ t →
+                    MeasureTheory.IntegrableOn (ABCFormal.weightedCut b t) (Set.Ioi 0) MeasureTheory.volume) ∧
+                Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.laplaceThreshold b t) Filter.atTop (nhds C) ∧
+                  (C ≠ 0 ↔ J 0 ≠ 0 ∧ u 0 ≠ 0)
+
+## 2.2  lem:strip  lemma
+
+ABCFormal.fullFourier_strip_endpoint
+∀ {ρ : ℂ → ℂ} {F : ℝ → ℂ} {B : ℝ → ℝ} {d : ℝ},
+  0 < d →
+    ContinuousOn ρ (Set.Ici 0 ×ℂ Set.Icc (-d) 0) →
+      DifferentiableOn ℂ ρ (Set.Ioi 0 ×ℂ Set.Ioo (-d) 0) →
+        ContinuousOn F (Set.Icc 0 d) →
+          (∀ s ∈ Set.Icc 0 d, ρ (↑(-s) * Complex.I) = ↑√s * F s) →
+            MeasureTheory.IntegrableOn B (Set.Ioi 0) MeasureTheory.volume →
+              Filter.Tendsto B Filter.atTop (nhds 0) →
+                (∀ (x : ℝ), 0 ≤ x → ∀ y ∈ Set.Icc (-d) 0, ‖ρ (↑x + ↑y * Complex.I)‖ ≤ B x) →
+                  Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.fullFourier ρ t) Filter.atTop
+                    (nhds (-Complex.I * (√Real.pi / 2) • F 0))
+
+ABCFormal.fourierLead_phase
+∀ (a : ℂ), ABCFormal.fourierLead a = Complex.exp (-(3 * ↑Real.pi / 4) * Complex.I) * (√Real.pi / 2) • a
+
+ABCFormal.PaperThresholdSupplement.strip_local_sqrt_endpoint
+∀ {ρ : ℂ → ℂ} {D : ℝ → ℂ} {B : ℝ → ℝ} {h ε : ℝ},
+  0 < h →
+    0 < ε →
+      ContinuousOn ρ (Set.Ici 0 ×ℂ Set.Icc (-h) 0) →
+        DifferentiableOn ℂ ρ (Set.Ioi 0 ×ℂ Set.Ioo (-h) 0) →
+          ContinuousWithinAt D (Set.Ici 0) 0 →
+            (∀ s ∈ Set.Icc 0 ε, ρ (↑(-s) * Complex.I) = ABCFormal.rootEnergy (↑(-s) * Complex.I) * D s) →
+              MeasureTheory.IntegrableOn B (Set.Ioi 0) MeasureTheory.volume →
+                Filter.Tendsto B Filter.atTop (nhds 0) →
+                  (∀ (x : ℝ), 0 ≤ x → ∀ y ∈ Set.Icc (-h) 0, ‖ρ (↑x + ↑y * Complex.I)‖ ≤ B x) →
+                    Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.fullFourier ρ t) Filter.atTop
+                      (nhds (Complex.exp (-(3 * ↑Real.pi / 4) * Complex.I) * (√Real.pi / 2) • D 0))
+
+ABCFormal.PaperThresholdSupplement.fourier_from_threshold
+∀ (θ t : ℝ) (ρ : ℂ → ℂ),
+  ∫ (E : ℝ) in Set.Ioi θ, Complex.exp (-Complex.I * ↑E * ↑t) * ρ ↑(E - θ) =
+    Complex.exp (-Complex.I * ↑θ * ↑t) * ABCFormal.fullFourier ρ t
+
+## 3.1  lem:balance  lemma
+
+ABCFormal.PaperCriteria.late_envelope_iff
+∀ {a d γ x : ℝ},
+  0 < a →
+    0 < d →
+      0 < γ →
+        (3 < x ∧ a * Real.exp (-x / 2) = d * (γ / x) ^ (3 / 2) ↔
+          ABCFormal.Action.balance 3 < ABCFormal.Action.balanceData a d γ ∧
+            x = ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData a d γ))
+
+ABCFormal.Action.lateRoot_refined
+Filter.Tendsto (fun D => ABCFormal.Action.lateRoot D - D - 3 * Real.log D) Filter.atTop (nhds 0)
+
+ABCFormal.Action.lateRoot_ratio
+Filter.Tendsto (fun D => ABCFormal.Action.lateRoot D / D) Filter.atTop (nhds 1)
+
+## 3.2  thm:action  theorem
+
+ABCFormal.Action.coefficient_ten_iff
+∀ {ι : Type u_1} {l : Filter ι} {S a d γ : ι → ℝ},
+  Filter.Tendsto S l Filter.atTop →
+    Filter.Tendsto (fun i => Real.log (1 / γ i) / S i) l (nhds 2) →
+      (Filter.Tendsto
+          (fun i => ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData (a i) (d i) (γ i)) / S i) l
+          (nhds 10) ↔
+        Filter.Tendsto (fun i => Real.log (a i / d i) / S i) l (nhds 2))
+
+ABCFormal.Action.coefficient_of_two_actions
+∀ {ι : Type u_1} {l : Filter ι} {S a d γ : ι → ℝ} {q w : ℝ},
+  Filter.Tendsto S l Filter.atTop →
+    0 < 2 * q + 3 * w →
+      Filter.Tendsto (fun i => Real.log (a i / d i) / S i) l (nhds q) →
+        Filter.Tendsto (fun i => Real.log (1 / γ i) / S i) l (nhds w) →
+          Filter.Tendsto
+            (fun i => ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData (a i) (d i) (γ i)) / S i) l
+            (nhds (2 * q + 3 * w))
+
+ABCFormal.Action.eventually_unique_envelope
+∀ {ι : Type u_1} {l : Filter ι} {S a d γ : ι → ℝ} {q w : ℝ},
+  Filter.Tendsto S l Filter.atTop →
+    0 < 2 * q + 3 * w →
+      (∀ᶠ (i : ι) in l, 0 < a i ∧ 0 < d i ∧ 0 < γ i) →
+        Filter.Tendsto (fun i => Real.log (a i / d i) / S i) l (nhds q) →
+          Filter.Tendsto (fun i => Real.log (1 / γ i) / S i) l (nhds w) →
+            ∀ᶠ (i : ι) in l,
+              ∀ (x : ℝ),
+                3 < x ∧ a i * Real.exp (-x / 2) = d i * (γ i / x) ^ (3 / 2) ↔
+                  x = ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData (a i) (d i) (γ i))
+
+ABCFormal.PaperThresholdSupplement.exists_crossing_ten_iff
+∀ {ι : Type u_1} {l : Filter ι} {A d Γ S : ι → ℝ},
+  Filter.Tendsto S l Filter.atTop →
+    (∀ᶠ (i : ι) in l, 0 < A i ∧ 0 < d i ∧ 0 < Γ i) →
+      Filter.Tendsto (fun i => Real.log (1 / Γ i) / S i) l (nhds 2) →
+        ((∃ X,
+            (∀ᶠ (i : ι) in l, 3 < X i ∧ A i * Real.exp (-X i / 2) = d i * (Γ i / X i) ^ (3 / 2)) ∧
+              Filter.Tendsto (fun i => X i / S i) l (nhds 10)) ↔
+          Filter.Tendsto (fun i => Real.log (A i / d i) / S i) l (nhds 2))
+
+## 3.3  cor:matching  corollary
+
+ABCFormal.ProfileUniversality.action_matching_iff
+∀ {ι : Type u_1} {l : Filter ι} {S T γ a d w p : ι → ℝ},
+  Filter.Tendsto S l Filter.atTop →
+    (∀ᶠ (i : ι) in l, 0 < γ i ∧ 0 < a i ∧ 0 < d i ∧ 0 < w i ∧ 0 < p i) →
+      (∀ᶠ (i : ι) in l, γ i = w i * Real.exp (-(2 * S i))) →
+        (∀ᶠ (i : ι) in l, d i / a i = p i * Real.exp (-(2 * T i))) →
+          Filter.Tendsto (fun i => Real.log (w i) / S i) l (nhds 0) →
+            Filter.Tendsto (fun i => Real.log (p i) / S i) l (nhds 0) →
+              have X := fun i => ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData (a i) (d i) (γ i));
+              (Filter.Tendsto (fun i => X i / S i) l (nhds 10) ↔
+                  Filter.Tendsto (fun i => T i / S i) l (nhds 1)) ∧
+                ∀ (r : ℝ),
+                  0 ≤ r →
+                    Filter.Tendsto (fun i => T i / S i) l (nhds r) →
+                      Filter.Tendsto (fun i => X i / S i) l (nhds (6 + 4 * r))
+
+ABCFormal.Criteria.whole_ray_twilight
+∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {ι : Type u_2}
+  {l : Filter ι} {δ t₀ a γ S : ι → ℝ} {fp fm overlap : ι → ℝ → ℂ} {u : ι → ℝ → E},
+  (∀ (i : ι), 0 < δ i) →
+    (∀ (i : ι), ContinuousOn (ABCFormal.Criteria.factor (fp i) (fm i) (overlap i) (u i)) (Set.Icc 0 (δ i))) →
+      (∀ (i : ι),
+          MeasureTheory.IntegrableOn
+            (ABCFormal.weightedCut (ABCFormal.Criteria.factor (fp i) (fm i) (overlap i) (u i)) (t₀ i))
+            (Set.Ioi (δ i)) MeasureTheory.volume) →
+        (∀ (i : ι), fp i 0 ≠ 0 ∧ fm i 0 ≠ 0) →
+          Filter.Tendsto S l Filter.atTop →
+            Filter.Tendsto (fun i => Real.log (1 / γ i) / S i) l (nhds 2) →
+              have T := fun i => ABCFormal.Criteria.leading (fp i) (fm i) (overlap i) (u i);
+              (∀ (i : ι),
+                  Filter.Tendsto
+                    (fun t =>
+                      t ^ (3 / 2) •
+                        ABCFormal.laplaceThreshold (ABCFormal.Criteria.factor (fp i) (fm i) (overlap i) (u i))
+                          t)
+                    Filter.atTop (nhds (T i))) ∧
+                (∀ (i : ι), T i ≠ 0 ↔ overlap i 0 ≠ 0 ∧ u i 0 ≠ 0) ∧
+                  (Filter.Tendsto
+                      (fun i =>
+                        ABCFormal.Action.lateRoot (ABCFormal.Action.balanceData (a i) ‖T i‖ (γ i)) / S i)
+                      l (nhds 10) ↔
+                    Filter.Tendsto (fun i => Real.log (a i / ‖T i‖) / S i) l (nhds 2))
+
+ABCFormal.PaperThresholdSupplement.family_local_threshold_crossing
+∀ {ι : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E]
+  {l : Filter ι} {b u : ι → ℝ → E} {fp fm J : ι → ℝ → ℂ} {δ t₀ A Γ S : ι → ℝ},
+  (∀ (i : ι), 0 < δ i) →
+    (∀ (i : ι), ContinuousOn (b i) (Set.Icc 0 (δ i))) →
+      (∀ (i : ι),
+          MeasureTheory.IntegrableOn (ABCFormal.weightedCut (b i) (t₀ i)) (Set.Ioi (δ i))
+            MeasureTheory.volume) →
+        (∀ (i : ι), b i 0 = ABCFormal.Criteria.factor (fp i) (fm i) (J i) (u i) 0) →
+          (∀ (i : ι), fp i 0 ≠ 0 ∧ fm i 0 ≠ 0) →
+            Filter.Tendsto S l Filter.atTop →
+              (∀ᶠ (i : ι) in l, 0 < A i ∧ 0 < Γ i ∧ J i 0 ≠ 0 ∧ u i 0 ≠ 0) →
+                Filter.Tendsto (fun i => Real.log (1 / Γ i) / S i) l (nhds 2) →
+                  have C := fun i => (√Real.pi / 2) • b i 0;
+                  (∀ (i : ι),
+                      (∀ (t : ℝ),
+                          t₀ i ≤ t →
+                            MeasureTheory.IntegrableOn (ABCFormal.weightedCut (b i) t) (Set.Ioi 0)
+                              MeasureTheory.volume) ∧
+                        Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.laplaceThreshold (b i) t)
+                            Filter.atTop (nhds (C i)) ∧
+                          (C i ≠ 0 ↔ J i 0 ≠ 0 ∧ u i 0 ≠ 0)) ∧
+                    ((∃ X,
+                        (∀ᶠ (i : ι) in l,
+                            3 < X i ∧ A i * Real.exp (-X i / 2) = ‖C i‖ * (Γ i / X i) ^ (3 / 2)) ∧
+                          Filter.Tendsto (fun i => X i / S i) l (nhds 10)) ↔
+                      Filter.Tendsto (fun i => Real.log (A i / ‖C i‖) / S i) l (nhds 2))
+
+## 4.1  ass:profile  assumption
+
+ABCFormal.PaperCriteriaProfile.finiteProfile_of_cells
+∀ (x : ℕ → ℝ) (U : ℝ → ℝ) (n : ℕ),
+  (∀ i < n, x i ≤ x (i + 1)) →
+    (∀ i < n, ∃ f, ContinuousOn f (Set.Icc (x i) (x (i + 1))) ∧ Set.EqOn f U (Set.Ico (x i) (x (i + 1)))) →
+      ∃ V, ABCFormal.ProfileTransfer.FiniteProfile V ∧ Set.EqOn V U (Set.Icc (x 0) (x n))
+
+ABCFormal.PaperProfileRealization.barrier_of_cells
+∀ (U : ℝ → ℝ) (x : ℕ → ℝ) (n : ℕ) {a d : ℝ},
+  0 < a →
+    0 < d →
+      x 0 = 0 →
+        x n = d →
+          (∀ i < n, x i < x (i + 1)) →
+            (∀ i < n,
+                ∃ f, ContinuousOn f (Set.Icc (x i) (x (i + 1))) ∧ Set.EqOn f U (Set.Ico (x i) (x (i + 1)))) →
+              (∀ t ∈ Set.Icc 0 d, 0 ≤ U t) →
+                (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ d → 0 < ∫ (y : ℝ) in s..t, U y) →
+                  ∃ B,
+                    B.a = a ∧
+                      B.d = d ∧
+                        Set.EqOn B.U U (Set.Icc 0 d) ∧
+                          (∀ (q t : ℝ),
+                              ABCFormal.MovingEvolution.profilePotential B q t =
+                                (Set.Icc a (a + d)).indicator (fun y => q ^ 2 * U (y - a)) t) ∧
+                            (∀ (q : ℝ), B.action q = q * ∫ (y : ℝ) in 0..d, √(U y)) ∧
+                              ∀ (P : ℝ → ℂ) (q : ℝ),
+                                B.resonanceAction P q = ∫ (y : ℝ) in 0..d, √(q ^ 2 * U y - (P q ^ 2).re)
+
+## 4.2  lem:zero-energy  lemma
+
+ABCFormal.ProfileTransfer.positive_monotone
+∀ {U : ℝ → ℝ} (h : ABCFormal.ProfileTransfer.FiniteProfile U) {D : ℝ},
+  (∀ x ∈ Set.Icc 0 D, 0 ≤ U x) →
+    ∀ (q : ℝ),
+      (∀ x ∈ Set.Icc 0 D, 1 ≤ ABCFormal.ProfileTransfer.c h q x) ∧
+        (∀ x ∈ Set.Icc 0 D, 0 ≤ ABCFormal.ProfileTransfer.v h q x) ∧
+          MonotoneOn (ABCFormal.ProfileTransfer.c h q) (Set.Icc 0 D) ∧
+            MonotoneOn (ABCFormal.ProfileTransfer.v h q) (Set.Icc 0 D)
+
+ABCFormal.PaperCriteriaProfile.column_growth_weighted
+∀ {U : ℝ → ℝ} (H : ABCFormal.ProfileTransfer.FiniteProfile U) {d : ℝ},
+  (∀ x ∈ Set.Icc 0 d, 0 ≤ U x) →
+    ∀ (q : ℝ) {u t : ℝ},
+      0 ≤ u →
+        u ≤ t →
+          t ≤ d →
+            ABCFormal.ProfileTransfer.c H q u * (1 + q ^ 2 * ∫ (x : ℝ) in u..t, (t - x) * U x) ≤
+              ABCFormal.ProfileTransfer.c H q t
+
+## 4.3  lem:cell  lemma
+
+ABCFormal.ProfileAction.cell_estimate
+∀ {a b : ℝ},
+  a ≤ b →
+    ∀ {h : ℝ → ℝ},
+      ContinuousOn h (Set.Icc a b) →
+        (∀ x ∈ Set.Icc a b, 0 ≤ h x) →
+          ∀ {y v : ℝ → ℝ → ℝ},
+            (∀ q > 0, ContinuousOn (y q) (Set.Icc a b) ∧ ContinuousOn (v q) (Set.Icc a b)) →
+              (∀ q > 0, ∀ x ∈ Set.Icc a b, 0 < y q x ∧ 0 ≤ v q x) →
+                (∀ q > 0,
+                    ∀ x ∈ Set.Ioo a b,
+                      HasDerivWithinAt (y q) (v q x) (Set.Ici x) x ∧
+                        HasDerivWithinAt (v q) (q ^ 2 * h x ^ 2 * y q x) (Set.Ici x) x) →
+                  ∀ {e : ℝ},
+                    0 < e →
+                      ∃ C,
+                        ∀ q > 0,
+                          |ABCFormal.ProfileAction.logState y v q b -
+                                  ABCFormal.ProfileAction.logState y v q a -
+                                q * ∫ (x : ℝ) in a..b, h x| ≤
+                            C + q * (3 * e) * (b - a)
+
+## 4.4  prop:action-K  proposition
+
+ABCFormal.ProfileTerminal.slope_profile_action
+∀ {U : ℝ → ℝ} (h : ABCFormal.ProfileTransfer.FiniteProfile U) {D : ℝ},
+  0 < D →
+    (∀ x ∈ Set.Icc 0 D, 0 ≤ U x) →
+      (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ D → 0 < ∫ (x : ℝ) in s..t, U x) →
+        Filter.Tendsto (fun q => Real.log (ABCFormal.ProfileTransfer.v h q D) / q) Filter.atTop
+          (nhds (∫ (x : ℝ) in 0..D, √(U x)))
+
+ABCFormal.ProfileTerminal.terminal_inverse_impedance
+∀ {U : ℝ → ℝ} (h : ABCFormal.ProfileTransfer.FiniteProfile U) {D : ℝ},
+  0 < D →
+    (∀ x ∈ Set.Icc 0 D, 0 ≤ U x) →
+      (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ D → 0 < ∫ (x : ℝ) in s..t, U x) →
+        Filter.Tendsto (fun q => ABCFormal.ProfileTransfer.c h q D / ABCFormal.ProfileTransfer.v h q D)
+          Filter.atTop (nhds 0)
+
+ABCFormal.ProfileModel.Barrier.K_top
+∀ (B : ABCFormal.ProfileModel.Barrier), Filter.Tendsto B.K Filter.atTop Filter.atTop
+
+ABCFormal.ProfileModel.Barrier.log_transfer
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  Filter.Tendsto (fun q => Real.log (B.K q) / B.action q) Filter.atTop (nhds 1)
+
+## 4.5  lem:bounded-energy  lemma
+
+ABCFormal.ProfileEnergy.uniform_energy
+∀ {D : ℝ},
+  0 ≤ D →
+    ∀ {V c v : ℝ → ℝ → ℝ} {w j : ℝ → ℂ → ℝ → ℂ},
+      (∀ (q : ℝ) (z : ℂ), ABCFormal.ProfileEnergy.Pair (V q) z D (c q) (v q) (w q z) (j q z)) →
+        (∀ (q x : ℝ), x ∈ Set.Icc 0 D → 0 < c q x) →
+          (∀ (q : ℝ), MonotoneOn (c q) (Set.Icc 0 D)) →
+            (∀ u ∈ Set.Icc 0 D,
+                ∀ t ∈ Set.Icc 0 D, u < t → Filter.Tendsto (fun q => c q u / c q t) Filter.atTop (nhds 0)) →
+              ∀ (R ε : ℝ),
+                0 < ε →
+                  ∀ᶠ (q : ℝ) in Filter.atTop,
+                    ∀ (z : ℂ),
+                      ‖z‖ ≤ R →
+                        ∀ x ∈ Set.Icc 0 D,
+                          ‖ABCFormal.ProfileEnergy.Pair.ratio (w q z) (c q) x - 1‖ < ε ∧
+                            ‖ABCFormal.ProfileEnergy.Pair.slope (w q z) (j q z) (c q) (v q) D‖ < ε
+
+ABCFormal.ProfileEnergy.four_paths
+∀ {D : ℝ},
+  0 ≤ D →
+    ∀ {V c v : ℝ → ℝ → ℝ} {w j s k : ℝ → ℂ → ℝ → ℂ},
+      (∀ (q : ℝ) (z : ℂ), ABCFormal.ProfileEnergy.Pair (V q) z D (c q) (v q) (w q z) (j q z)) →
+        (∀ (q : ℝ) (z : ℂ), ABCFormal.ProfileEnergy.Companion (V q) z D (s q z) (k q z)) →
+          (∀ (q x : ℝ), x ∈ Set.Icc 0 D → 0 < c q x) →
+            (∀ (q : ℝ), MonotoneOn (c q) (Set.Icc 0 D)) →
+              (∀ u ∈ Set.Icc 0 D,
+                  ∀ t ∈ Set.Icc 0 D, u < t → Filter.Tendsto (fun q => c q u / c q t) Filter.atTop (nhds 0)) →
+                Filter.Tendsto (fun q => c q D / v q D) Filter.atTop (nhds 0) →
+                  (∀ᶠ (q : ℝ) in Filter.atTop, v q D ≠ 0) →
+                    Filter.Tendsto (fun q => v q D) Filter.atTop Filter.atTop →
+                      ∀ {Z : ℝ → ℂ} {z : ℂ},
+                        Filter.Tendsto Z Filter.atTop (nhds z) →
+                          Filter.Tendsto (fun q => w q (Z q) D / ↑(v q D)) Filter.atTop (nhds 0) ∧
+                            Filter.Tendsto (fun q => s q (Z q) D / ↑(v q D)) Filter.atTop (nhds 0) ∧
+                              Filter.Tendsto (fun q => j q (Z q) D / ↑(v q D)) Filter.atTop (nhds 1) ∧
+                                Filter.Tendsto (fun q => k q (Z q) D / ↑(v q D)) Filter.atTop (nhds 0)
+
+## 4.6  prop:transfer  proposition
+
+ABCFormal.ProfilePropagation.actual_asymptotic
+∀ {U : ℝ → ℝ} (h : ABCFormal.ProfileTransfer.FiniteProfile U) {D : ℝ},
+  0 < D →
+    (∀ x ∈ Set.Icc 0 D, 0 ≤ U x) →
+      (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ D → 0 < ∫ (x : ℝ) in s..t, U x) →
+        ∀ (J : Set ℂ),
+          ABCFormal.ProfilePole.AsymptoticTransfer
+            (ABCFormal.ProfileBasis.entries (ABCFormal.ProfileTransfer.neumann h)
+              (ABCFormal.ProfileBasis.dirichlet h) D)
+            J fun q => ABCFormal.ProfileTransfer.v h q D
+
+## 4.7  thm:abstract-width  theorem
+
+ABCFormal.ProfilePole.select_first
+∀ {T : ABCFormal.ProfilePole.Entries} {J : Set ℂ} {K : ℝ → ℝ} {a : ℝ},
+  0 < a →
+    IsOpen J →
+      ↑(Real.pi / a) ∈ J →
+        ABCFormal.ProfilePole.AsymptoticTransfer T J K →
+          (∀ᶠ (q : ℝ) in Filter.atTop, DifferentiableOn ℂ (ABCFormal.ProfilePole.normalizedWall T K a q) J) →
+            ∃ r,
+              0 < r ∧
+                Metric.closedBall (↑(Real.pi / a)) r ⊆ J ∧
+                  ∃ P,
+                    Filter.Tendsto P Filter.atTop (nhds ↑(Real.pi / a)) ∧
+                      ∀ᶠ (q : ℝ) in Filter.atTop,
+                        P q ∈ Metric.closedBall (↑(Real.pi / a)) r ∧
+                          ABCFormal.ProfilePole.normalizedWall T K a q (P q) = 0 ∧
+                            deriv (ABCFormal.ProfilePole.normalizedWall T K a q) (P q) ≠ 0 ∧
+                              ∀ w ∈ Metric.closedBall (↑(Real.pi / a)) r,
+                                ABCFormal.ProfilePole.normalizedWall T K a q w = 0 → w = P q
+
+ABCFormal.ProfilePole.secant_limit
+∀ {F : ℝ → ℂ → ℂ} {f : ℂ → ℂ} {J : Set ℂ} {p c : ℂ},
+  IsOpen J →
+    p ∈ J →
+      TendstoLocallyUniformlyOn F f Filter.atTop J →
+        (∀ᶠ (q : ℝ) in Filter.atTop, DifferentiableOn ℂ (F q) J) →
+          HasDerivAt f c p →
+            ∀ {P Q : ℝ → ℂ},
+              Filter.Tendsto P Filter.atTop (nhds p) →
+                Filter.Tendsto Q Filter.atTop (nhds p) →
+                  (∀ᶠ (q : ℝ) in Filter.atTop, Q q ≠ P q) →
+                    Filter.Tendsto (fun q => (F q (Q q) - F q (P q)) / (Q q - P q)) Filter.atTop (nhds c)
+
+ABCFormal.ProfilePole.width_limit
+∀ {T : ABCFormal.ProfilePole.Entries} {J : Set ℂ} {K : ℝ → ℝ} {a : ℝ},
+  0 < a →
+    IsOpen J →
+      ↑(Real.pi / a) ∈ J →
+        ABCFormal.ProfilePole.RealTransfer T →
+          (∀ᶠ (q : ℝ) in Filter.atTop, K q ≠ 0) →
+            ABCFormal.ProfilePole.AsymptoticTransfer T J K →
+              (∀ᶠ (q : ℝ) in Filter.atTop,
+                  DifferentiableOn ℂ (ABCFormal.ProfilePole.normalizedWall T K a q) J) →
+                ∀ {P : ℝ → ℂ},
+                  Filter.Tendsto P Filter.atTop (nhds ↑(Real.pi / a)) →
+                    (∀ᶠ (q : ℝ) in Filter.atTop, ABCFormal.ProfilePole.wall T a q (P q) = 0) →
+                      Filter.Tendsto (fun q => K q ^ 2 * (-2 * (P q ^ 2).im)) Filter.atTop
+                        (nhds (4 * (Real.pi / a) ^ 3 / a))
+
+ABCFormal.ProfilePole.normalizedWall_uniform
+∀ {T : ABCFormal.ProfilePole.Entries} {J : Set ℂ} {K : ℝ → ℝ},
+  IsOpen J →
+    ABCFormal.ProfilePole.AsymptoticTransfer T J K →
+      ∀ (a : ℝ),
+        TendstoLocallyUniformlyOn (ABCFormal.ProfilePole.normalizedWall T K a) (ABCFormal.ProfilePole.wellV a)
+          Filter.atTop J
+
+ABCFormal.ProfilePole.physical_first_pole
+∀ {T : ABCFormal.ProfilePole.Entries} {J : Set ℂ} {K : ℝ → ℝ} {a : ℝ},
+  0 < a →
+    IsOpen J →
+      ↑(Real.pi / a) ∈ J →
+        ABCFormal.ProfilePole.RealTransfer T →
+          Filter.Tendsto K Filter.atTop Filter.atTop →
+            ABCFormal.ProfilePole.AsymptoticTransfer T J K →
+              (∀ᶠ (q : ℝ) in Filter.atTop,
+                  DifferentiableOn ℂ (ABCFormal.ProfilePole.normalizedWall T K a q) J) →
+                ∃ r,
+                  0 < r ∧
+                    Metric.closedBall (↑(Real.pi / a)) r ⊆ J ∧
+                      ∃ P,
+                        Filter.Tendsto P Filter.atTop (nhds ↑(Real.pi / a)) ∧
+                          (∀ᶠ (q : ℝ) in Filter.atTop,
+                              P q ∈ Metric.closedBall (↑(Real.pi / a)) r ∧
+                                (P q).re > 0 ∧
+                                  (P q).im < 0 ∧
+                                    ABCFormal.ProfilePole.regularWall T a q (P q) = 0 ∧
+                                      deriv (ABCFormal.ProfilePole.regularWall T a q) (P q) ≠ 0 ∧
+                                        ∀ w ∈ Metric.closedBall (↑(Real.pi / a)) r,
+                                          w ≠ 0 → ABCFormal.ProfilePole.regularWall T a q w = 0 → w = P q) ∧
+                            Filter.Tendsto (fun q => K q ^ 2 * (-2 * (P q ^ 2).im)) Filter.atTop
+                                (nhds (4 * (Real.pi / a) ^ 3 / a)) ∧
+                              Filter.Tendsto
+                                  (fun q => deriv (ABCFormal.ProfilePole.regularWall T a q) (P q) / ↑(K q))
+                                  Filter.atTop (nhds (-↑a / ↑(Real.pi / a))) ∧
+                                Filter.Tendsto
+                                  (fun q => ABCFormal.ProfilePole.spatialSlope T a q (P q) / ↑(K q))
+                                  Filter.atTop (nhds 1)
+
+## 4.8  thm:profile  theorem
+
+ABCFormal.ProfileModel.Barrier.source_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ (J : ℝ → ℂ → ℂ) {j : ℝ},
+      0 < j →
+        Filter.Tendsto (fun q => ‖J q (P q)‖ / ‖J q 0‖) Filter.atTop (nhds j) →
+          (∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (x : ℝ),
+                3 < x ∧
+                    B.poleNorm P J q * Real.exp (-x / 2) =
+                      B.tailNorm J q * (ABCFormal.ProfileModel.Barrier.Gamma P q / x) ^ (3 / 2) ↔
+                  x = B.twilight P J q) ∧
+            Filter.Tendsto (fun q => B.twilight P J q / B.action q) Filter.atTop (nhds 10) ∧
+              Filter.Tendsto (fun q => B.twilight P J q / B.resonanceAction P q) Filter.atTop (nhds 10)
+
+ABCFormal.ProfileWellSource.positive_well_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) {ψ : ℝ → ℝ},
+  Continuous ψ →
+    (∀ x ∈ Set.Icc 0 B.a, 0 ≤ ψ x) →
+      (∃ x ∈ Set.Ioo 0 B.a, 0 < ψ x) →
+        ∃ P,
+          B.GroundPole P ∧
+            Filter.Tendsto
+              (fun q =>
+                B.twilight P (fun x => ABCFormal.ProfileWellSource.transform B.a fun x => ↑(ψ x)) q /
+                  B.resonanceAction P q)
+              Filter.atTop (nhds 10)
+
+ABCFormal.ProfileResonanceAction.action_gap
+∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} [MeasureTheory.IsFiniteMeasure μ]
+  {U : α → ℝ} {M B : ℝ} {E : ℝ → ℝ},
+  MeasureTheory.AEStronglyMeasurable U μ →
+    (∀ᵐ (x : α) ∂μ, 0 ≤ U x ∧ U x ≤ M) →
+      (∀ᶠ (q : ℝ) in Filter.atTop, 0 ≤ E q ∧ E q ≤ B) →
+        Filter.Tendsto
+          (fun q =>
+            q * ABCFormal.ProfileResonanceAction.length μ U -
+              ABCFormal.ProfileResonanceAction.forbidden μ U q (E q))
+          Filter.atTop (nhds 0)
+
+ABCFormal.PaperProfileRealization.unitary_twilight_of_cells
+∀ (U : ℝ → ℝ) (x : ℕ → ℝ) (n : ℕ) {a d vc : ℝ},
+  0 < a →
+    0 < d →
+      0 < vc →
+        x 0 = 0 →
+          x n = d →
+            (∀ i < n, x i < x (i + 1)) →
+              (∀ i < n,
+                  ∃ f,
+                    ContinuousOn f (Set.Icc (x i) (x (i + 1))) ∧ Set.EqOn f U (Set.Ico (x i) (x (i + 1)))) →
+                (∀ t ∈ Set.Icc 0 d, 0 ≤ U t) →
+                  (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ d → 0 < ∫ (y : ℝ) in s..t, U y) →
+                    ∃ B,
+                      B.a = a ∧
+                        B.d = d ∧
+                          Set.EqOn B.U U (Set.Icc 0 d) ∧
+                            (∀ (q t : ℝ),
+                                ABCFormal.MovingEvolution.profilePotential B q t =
+                                  (Set.Icc a (a + d)).indicator (fun y => q ^ 2 * U (y - a)) t) ∧
+                              ∃ P k,
+                                B.GroundPole P ∧
+                                  B.CappedGround vc k ∧
+                                    Filter.Tendsto
+                                        (fun q =>
+                                          Real.log (1 / ABCFormal.ProfileModel.Barrier.Gamma P q) /
+                                            (q * ∫ (y : ℝ) in 0..d, √(U y)))
+                                        Filter.atTop (nhds 2) ∧
+                                      (∀ (J : ℝ → ℂ → ℂ) {j : ℝ},
+                                          0 < j →
+                                            Filter.Tendsto (fun q => ‖J q (P q)‖ / ‖J q 0‖) Filter.atTop
+                                                (nhds j) →
+                                              (∀ᶠ (q : ℝ) in Filter.atTop,
+                                                  ∀ (X : ℝ),
+                                                    3 < X ∧
+                                                        B.poleNorm P J q * Real.exp (-X / 2) =
+                                                          B.tailNorm J q *
+                                                            (ABCFormal.ProfileModel.Barrier.Gamma P q / X) ^
+                                                              (3 / 2) ↔
+                                                      X = B.twilight P J q) ∧
+                                                Filter.Tendsto
+                                                    (fun q =>
+                                                      B.twilight P J q / (q * ∫ (y : ℝ) in 0..d, √(U y)))
+                                                    Filter.atTop (nhds 10) ∧
+                                                  Filter.Tendsto
+                                                    (fun q =>
+                                                      B.twilight P J q /
+                                                        ∫ (y : ℝ) in 0..d, √(q ^ 2 * U y - (P q ^ 2).re))
+                                                    Filter.atTop (nhds 10)) ∧
+                                        ABCFormal.MovingWindow.UnitaryTwilight B P
+                                            (fun x => ABCFormal.MovingGreen.boxedVector B) B.boxedSource
+                                            B.multiplier ∧
+                                          ABCFormal.MovingWindow.UnitaryTwilight B P
+                                            (ABCFormal.MovingGreen.cappedVector B vc k) (B.groundSource vc k)
+                                            (B.capMultiplier (fun q => k q ^ 2) fun q =>
+                                              ABCFormal.ProfilePoleCap.rootH vc q (k q))
+
+ABCFormal.ProfileModel.Barrier.pole_weight_limit
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P → Filter.Tendsto (B.poleWeight P) Filter.atTop (nhds (ABCFormal.ProfileBox.scale B.a))
+
+ABCFormal.ProfileModel.Barrier.exists_ground_pole
+∀ (B : ABCFormal.ProfileModel.Barrier), ∃ P, B.GroundPole P
+
+## 4.9  lem:robin  lemma
+
+ABCFormal.ProfilePoleCap.cap_endpoint
+∀ {n dn s ds : ℝ → ℝ} (d h : ℝ),
+  n d * ds d - s d * dn d = 1 →
+    ABCFormal.ProfilePoleCap.capLeft n dn s ds d h d = 1 ∧
+      ABCFormal.ProfilePoleCap.capLeftSlope n dn s ds d h d = -h
+
+ABCFormal.PaperCriteriaProfile.robin_reduction
+∀ {n dn s ds : ℝ → ℝ} {d x h : ℝ},
+  x ∈ Set.Icc 0 d →
+    Continuous n →
+      Continuous s →
+        (∀ t ∈ Set.Ioo 0 d, HasDerivWithinAt n (dn t) (Set.Ioi t) t) →
+          (∀ t ∈ Set.Ioo 0 d, HasDerivWithinAt s (ds t) (Set.Ioi t) t) →
+            (∀ t ∈ Set.Icc 0 d, n t * ds t - s t * dn t = 1) →
+              (∀ t ∈ Set.Icc 0 d, 0 < n t) →
+                ABCFormal.ProfilePoleCap.capLeft n dn s ds d h x =
+                  n x * (1 / n d + (dn d + h * n d) * ∫ (t : ℝ) in x..d, 1 / n t ^ 2)
+
+ABCFormal.PaperProfileRealization.robin_column_bounds
+∀ (B : ABCFormal.ProfileModel.Barrier) (M vc : ℝ),
+  ∀ᶠ (q : ℝ) in Filter.atTop,
+    ∀ k ∈ Set.Icc 0 M,
+      (∀ x ∈ Set.Icc 0 B.d,
+          ABCFormal.ProfileTransfer.c ⋯ q x / 2 ≤ ABCFormal.ProfilePoleCap.n ⋯ q k x ∧
+            ABCFormal.ProfilePoleCap.n ⋯ q k x ≤ 2 * ABCFormal.ProfileTransfer.c ⋯ q x ∧
+              0 ≤ ABCFormal.ProfilePoleCap.s ⋯ q k x) ∧
+        B.K q / 2 ≤ ABCFormal.ProfilePoleCap.dn ⋯ q k B.d ∧
+          0 < ABCFormal.ProfilePoleCap.ds ⋯ q k B.d ∧
+            0 < ABCFormal.ProfilePoleCap.leftN ⋯ B.d vc q k ∧ 0 < ABCFormal.ProfilePoleCap.leftL ⋯ B.d vc q k
+
+## 4.10  prop:cap-ground  proposition
+
+ABCFormal.ProfileModel.Barrier.exists_capped_ground
+∀ (B : ABCFormal.ProfileModel.Barrier) (vc : ℝ), 0 < vc → ∃ k, B.CappedGround vc k
+
+ABCFormal.PaperCriteriaForm.cap_rayleigh_complex_form_domain
+∀ {V u du : ℝ → ℝ} {E : ℝ},
+  ABCFormal.ProfilePoleCap.CapState V E u du →
+    MeasureTheory.MemLp V ⊤ ABCFormal.PaperCriteriaForm.μ →
+      ∀ {a b : ↥ABCFormal.PaperCriteriaForm.H × ↥ABCFormal.PaperCriteriaForm.H},
+        a ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain →
+          b ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain →
+            E *
+                (∫ (x : ℝ), ↑↑a.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ), ↑↑b.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ) ≤
+              ∫ (x : ℝ), ↑↑a.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ), ↑↑b.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                (∫ (x : ℝ), V x * ↑↑a.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ), V x * ↑↑b.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ)
+
+ABCFormal.PaperGreen.capped_eigenvector
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      (ABCFormal.MovingGreen.cappedVector B vc k q,
+          ↑(k q ^ 2) • ABCFormal.MovingGreen.cappedVector B vc k q) ∈
+        (ABCFormal.PaperGreen.cappedHamiltonian B vc q).graph
+
+ABCFormal.PaperCriteriaForm.physical_form_minimizer
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      have N := (√(B.capMass (fun r => k r ^ 2) (fun r => ABCFormal.ProfilePoleCap.rootH vc r (k r)) q))⁻¹;
+      have u := fun x => N * ABCFormal.ProfilePoleCap.BarrierWave.wave B vc q (k q) x;
+      have v := fun x => N * ABCFormal.ProfilePoleCap.BarrierWave.velocity B vc q (k q) x;
+      have V := ABCFormal.ProfilePoleCap.BarrierWave.potential B vc q;
+      ∃ z ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+        ↑↑z.1 =ᵐ[ABCFormal.PaperCriteriaForm.μ] u ∧
+          ↑↑z.2 =ᵐ[ABCFormal.PaperCriteriaForm.μ] v ∧
+            ∫ (x : ℝ), u x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ = 1 ∧
+              ∫ (x : ℝ), v x ^ 2 + V x * u x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ = k q ^ 2 ∧
+                ∀ w ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+                  k q ^ 2 * ∫ (x : ℝ), ↑↑w.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ ≤
+                    ∫ (x : ℝ), ↑↑w.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                      ∫ (x : ℝ), V x * ↑↑w.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ
+
+ABCFormal.PaperCriteriaForm.positive_mode_mem_dirichletFormDomain
+∀ {V u v : ℝ → ℝ} {E : ℝ},
+  ABCFormal.ProfilePoleCap.CapState V E u v →
+    Filter.Tendsto u Filter.atTop (nhds 0) →
+      ∀ (hu : MeasureTheory.MemLp u 2 ABCFormal.PaperCriteriaForm.μ)
+        (hv : MeasureTheory.MemLp v 2 ABCFormal.PaperCriteriaForm.μ),
+        (MeasureTheory.MemLp.toLp u hu, MeasureTheory.MemLp.toLp v hv) ∈
+          ABCFormal.PaperCriteriaForm.dirichletFormDomain
+
+ABCFormal.ProfileCap.finite_profile_rayleigh_core
+∀ {V u du f : ℝ → ℝ} {E : ℝ},
+  ABCFormal.ProfileTransfer.FiniteProfile V →
+    ContinuousOn u (Set.Ioi 0) →
+      ContinuousOn du (Set.Ioi 0) →
+        (∀ x > 0, 0 < u x) →
+          (∀ x > 0, HasDerivWithinAt u (du x) (Set.Ioi x) x) →
+            (∀ x > 0, HasDerivWithinAt du ((V x - E) * u x) (Set.Ioi x) x) →
+              ContDiff ℝ 1 f →
+                HasCompactSupport f →
+                  tsupport f ⊆ Set.Ioi 0 →
+                    E * ∫ (x : ℝ) in Set.Ioi 0, f x ^ 2 ≤
+                      ∫ (x : ℝ) in Set.Ioi 0, deriv f x ^ 2 + V x * f x ^ 2
+
+ABCFormal.ProfilePoleCap.BarrierWave.physical_expectation
+∀ (B : ABCFormal.ProfileModel.Barrier) {q k vc : ℝ},
+  k ≠ 0 →
+    0 < ABCFormal.ProfilePoleCap.rootH vc q k →
+      ABCFormal.ProfilePoleCap.rootH vc q k ^ 2 + k ^ 2 = q ^ 2 * vc →
+        (∀ x ∈ Set.Ioc 0 B.a, 0 < Real.sin (k * x) / k) →
+          (∀ x ∈ Set.Icc 0 B.d, 0 < ABCFormal.ProfilePoleCap.capValue ⋯ B.a q k x) →
+            ABCFormal.ProfilePoleCap.capSlope ⋯ B.a q k B.d +
+                  ABCFormal.ProfilePoleCap.rootH vc q k * ABCFormal.ProfilePoleCap.capValue ⋯ B.a q k B.d =
+                0 →
+              have M := B.capMass (fun x => k ^ 2) (fun x => ABCFormal.ProfilePoleCap.rootH vc q k) q;
+              have N := (√M)⁻¹;
+              ∫ (x : ℝ) in Set.Ioi 0,
+                  (N * ABCFormal.ProfilePoleCap.BarrierWave.velocity B vc q k x) ^ 2 +
+                    ABCFormal.ProfilePoleCap.BarrierWave.potential B vc q x *
+                      (N * ABCFormal.ProfilePoleCap.BarrierWave.wave B vc q k x) ^ 2 =
+                k ^ 2
+
+ABCFormal.PaperCriteriaForm.cap_rayleigh_form_domain
+∀ {V u du : ℝ → ℝ} {E : ℝ},
+  ABCFormal.ProfilePoleCap.CapState V E u du →
+    MeasureTheory.MemLp V ⊤ ABCFormal.PaperCriteriaForm.μ →
+      ∀ {z : ↥ABCFormal.PaperCriteriaForm.H × ↥ABCFormal.PaperCriteriaForm.H},
+        z ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain →
+          E * ∫ (x : ℝ) in Set.Ioi 0, ↑↑z.1 x ^ 2 ≤
+            (∫ (x : ℝ) in Set.Ioi 0, ↑↑z.2 x ^ 2) + ∫ (x : ℝ) in Set.Ioi 0, V x * ↑↑z.1 x ^ 2
+
+ABCFormal.PaperCriteriaForm.vanishing_mem_dirichletFormDomain
+∀ {f : ℝ → ℝ},
+  ContDiff ℝ 1 f →
+    HasCompactSupport f →
+      f 0 = 0 →
+        ∀ (hu : MeasureTheory.MemLp f 2 ABCFormal.PaperCriteriaForm.μ)
+          (hv : MeasureTheory.MemLp (deriv f) 2 ABCFormal.PaperCriteriaForm.μ),
+          (MeasureTheory.MemLp.toLp f hu, MeasureTheory.MemLp.toLp (deriv f) hv) ∈
+            ABCFormal.PaperCriteriaForm.dirichletFormDomain
+
+ABCFormal.PaperCriteriaForm.hamiltonian_form_lower_bound
+∀ {V : ℝ → ℝ} (hV : MeasureTheory.MemLp (fun x => ↑(V x)) ⊤ Twilight.halfLineMeasure),
+  MeasureTheory.MemLp V ⊤ ABCFormal.PaperCriteriaForm.μ →
+    ∀ {e : ℝ},
+      (∀ w ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+          e * ∫ (x : ℝ), ↑↑w.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ ≤
+            ∫ (x : ℝ), ↑↑w.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+              ∫ (x : ℝ), V x * ↑↑w.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ) →
+        ∀ (u : ↥(ABCFormal.PaperGreen.hamiltonian V hV).domain),
+          e * ‖↑u‖ ^ 2 ≤ (inner ℂ (↑u) (↑(ABCFormal.PaperGreen.hamiltonian V hV) u)).re
+
+ABCFormal.PaperCriteriaForm.capped_ground_spectrum_min
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      ↑(k q ^ 2) ∈ ABCFormal.OperatorResolvent.opSpectrum (ABCFormal.PaperGreen.cappedHamiltonian B vc q) ∧
+        ∀ z ∈ ABCFormal.OperatorResolvent.opSpectrum (ABCFormal.PaperGreen.cappedHamiltonian B vc q),
+          z.im = 0 ∧ k q ^ 2 ≤ z.re
+
+ABCFormal.ProfilePoleCap.actual_ground
+∀ {U : ℝ → ℝ} (H : ABCFormal.ProfileTransfer.FiniteProfile U) {d a : ℝ},
+  0 < d →
+    (∀ x ∈ Set.Icc 0 d, 0 ≤ U x) →
+      (∀ (u v : ℝ), 0 ≤ u → u < v → v ≤ d → 0 < ∫ (x : ℝ) in u..v, U x) →
+        0 < a →
+          ∀ (vc : ℝ),
+            0 < vc →
+              ∃ k,
+                Filter.Tendsto k Filter.atTop (nhds (Real.pi / a)) ∧
+                  Filter.Tendsto (fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q)) Filter.atTop
+                      Filter.atTop ∧
+                    ∀ᶠ (q : ℝ) in Filter.atTop,
+                      k q ∈ Set.Ioo (Real.pi / a / 2) (Real.pi / a) ∧
+                        ABCFormal.ProfilePoleCap.capWall a (ABCFormal.ProfilePoleCap.leftL H d vc)
+                              (ABCFormal.ProfilePoleCap.leftN H d vc) q (k q) =
+                            0 ∧
+                          0 < ABCFormal.ProfilePoleCap.rootH vc q (k q) ∧
+                            ABCFormal.ProfilePoleCap.rootH vc q (k q) ^ 2 + k q ^ 2 = q ^ 2 * vc ∧
+                              (∀ x ∈ Set.Ioc 0 a, 0 < Real.sin (k q * x) / k q) ∧
+                                (∀ x ∈ Set.Icc 0 d, 0 < ABCFormal.ProfilePoleCap.capValue H a q (k q) x) ∧
+                                  ABCFormal.ProfilePoleCap.capSlope H a q (k q) d +
+                                      ABCFormal.ProfilePoleCap.rootH vc q (k q) *
+                                        ABCFormal.ProfilePoleCap.capValue H a q (k q) d =
+                                    0
+
+## 4.11  lem:cap-mass  lemma
+
+ABCFormal.ProfileModel.Barrier.physical_cap_mass_limit
+∀ (B : ABCFormal.ProfileModel.Barrier) {k : ℝ → ℝ} {vc : ℝ},
+  0 < vc →
+    B.CappedGround vc k →
+      Filter.Tendsto (B.capMass (fun q => k q ^ 2) fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q))
+        Filter.atTop (nhds ((1 / ABCFormal.ProfileBox.scale B.a) ^ 2))
+
+ABCFormal.PaperCriteriaCap.cappedVector_tendsto_boxedVector
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ},
+  0 < vc →
+    ∀ {k : ℝ → ℝ},
+      B.CappedGround vc k →
+        Filter.Tendsto (ABCFormal.MovingGreen.cappedVector B vc k) Filter.atTop
+          (nhds (ABCFormal.MovingGreen.boxedVector B))
+
+ABCFormal.ProfileCapMass.inverse_integral
+∀ {U : ℝ → ℝ} (H : ABCFormal.ProfileTransfer.FiniteProfile U) {d : ℝ},
+  0 < d →
+    (∀ x ∈ Set.Icc 0 d, 0 ≤ U x) →
+      (∀ (x y : ℝ), 0 ≤ x → x < y → y ≤ d → 0 < ∫ (t : ℝ) in x..y, U t) →
+        Filter.Tendsto (fun q => ∫ (t : ℝ) in 0..d, (ABCFormal.ProfileTransfer.c H q t)⁻¹) Filter.atTop
+          (nhds 0)
+
+ABCFormal.ProfileCapMass.uniform_barrier
+∀ {U : ℝ → ℝ} (H : ABCFormal.ProfileTransfer.FiniteProfile U) {d : ℝ},
+  0 < d →
+    (∀ x ∈ Set.Icc 0 d, 0 ≤ U x) →
+      (∀ (x y : ℝ), 0 ≤ x → x < y → y ≤ d → 0 < ∫ (t : ℝ) in x..y, U t) →
+        ∀ {vc a k₀ : ℝ} {k : ℝ → ℝ},
+          0 < k₀ →
+            Filter.Tendsto k Filter.atTop (nhds k₀) →
+              (∀ᶠ (q : ℝ) in Filter.atTop,
+                  ABCFormal.ProfilePoleCap.capSlope H a q (k q) d +
+                      ABCFormal.ProfilePoleCap.rootH vc q (k q) *
+                        ABCFormal.ProfilePoleCap.capValue H a q (k q) d =
+                    0) →
+                ∃ g,
+                  Filter.Tendsto g Filter.atTop (nhds 0) ∧
+                    ∀ᶠ (q : ℝ) in Filter.atTop,
+                      ∀ x ∈ Set.Icc 0 d, |ABCFormal.ProfilePoleCap.capValue H a q (k q) x| ≤ g q
+
+## 4.12  prop:overlaps  proposition
+
+ABCFormal.ProfileCap.full_pairing
+∀ {b : ℝ} {V : ℝ → ℂ} {z ev h : ℂ} {u du ψ dψ : ℝ → ℂ},
+  0 ≤ b →
+    ABCFormal.ProfileCap.CommonModes b V z ev u du ψ dψ →
+      dψ b = -h * ψ b →
+        h ^ 2 + z ≠ 0 →
+          (ev - z) * (h ^ 2 + z) * ABCFormal.ProfileCap.overlap b z h u du ψ =
+            (h ^ 2 + ev) * ψ b * (h * u b + du b)
+
+ABCFormal.ProfileModel.Barrier.matched_prefactors
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ},
+  0 < vc →
+    ∀ {P : ℝ → ℂ} {k : ℝ → ℝ},
+      B.GroundPole P →
+        B.CappedGround vc k →
+          ∀ J ∈ {B.boxedSource, B.groundSource vc k},
+            Filter.Tendsto (B.poleNorm P J) Filter.atTop (nhds 1) ∧
+              Filter.Tendsto (fun q => B.tailNorm J q / ABCFormal.ProfileModel.Barrier.Gamma P q) Filter.atTop
+                (nhds (B.a ^ 5 / (4 * √(6 * Real.pi) * Real.pi ^ 4)))
+
+ABCFormal.ProfileModel.Barrier.common_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) (vc : ℝ),
+  0 < vc →
+    ∃ P k,
+      B.GroundPole P ∧
+        B.CappedGround vc k ∧
+          Filter.Tendsto (fun q => Real.log (1 / ABCFormal.ProfileModel.Barrier.Gamma P q) / B.action q)
+              Filter.atTop (nhds 2) ∧
+            (∀ J ∈ {B.boxedSource, B.groundSource vc k},
+                Filter.Tendsto (fun q => Real.log (B.poleNorm P J q / B.tailNorm J q) / B.action q)
+                    Filter.atTop (nhds 2) ∧
+                  Filter.Tendsto (fun q => B.twilight P J q / B.action q) Filter.atTop (nhds 10) ∧
+                    Filter.Tendsto (fun q => B.twilight P J q / B.resonanceAction P q) Filter.atTop
+                        (nhds 10) ∧
+                      Filter.Tendsto
+                        (fun q =>
+                          B.twilight P J q - 5 * Real.log (1 / ABCFormal.ProfileModel.Barrier.Gamma P q) -
+                            3 * Real.log (Real.log (1 / ABCFormal.ProfileModel.Barrier.Gamma P q)))
+                        Filter.atTop (nhds (2 * Real.log (B.shiftRatio (1 / 2)) + 3 * Real.log 5))) ∧
+              Filter.Tendsto (fun q => B.twilight P (B.groundSource vc k) q - B.twilight P B.boxedSource q)
+                Filter.atTop (nhds 0)
+
+ABCFormal.ProfileModel.Barrier.moving_capEnergy_path
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ},
+  0 < vc →
+    ∀ {k : ℝ → ℝ},
+      B.CappedGround vc k →
+        ∀ {z : ℂ} {Z : ℝ → ℂ},
+          Filter.Tendsto Z Filter.atTop (nhds z) →
+            Filter.Tendsto
+              (fun q =>
+                B.capEnergy (fun r => k r ^ 2) (fun r => ABCFormal.ProfilePoleCap.rootH vc r (k r)) q (Z q))
+              Filter.atTop
+              (nhds
+                (-↑(ABCFormal.ProfileBox.scale B.a) *
+                  dslope (ABCFormal.Square.well 0 B.a) (↑(ABCFormal.ProfileBox.freq B.a) ^ 2) z))
+
+ABCFormal.ProfileModel.Barrier.capped_prefactors
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ},
+  0 < vc →
+    ∀ {P : ℝ → ℂ} {k : ℝ → ℝ},
+      B.GroundPole P →
+        B.CappedGround vc k →
+          have e := fun q => k q ^ 2;
+          have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+          have J := B.capSource e h;
+          Filter.Tendsto (fun q => ‖J q 0‖) Filter.atTop (nhds (2 / ABCFormal.ProfileBox.scale B.a)) ∧
+            Filter.Tendsto (fun q => ‖J q (P q)‖) Filter.atTop (nhds (1 / ABCFormal.ProfileBox.scale B.a)) ∧
+              Filter.Tendsto (B.poleNorm P J) Filter.atTop (nhds 1) ∧
+                Filter.Tendsto (fun q => B.tailNorm J q / ABCFormal.ProfileModel.Barrier.Gamma P q)
+                  Filter.atTop (nhds B.tailWidthConstant)
+
+## 5.1  thm:unitary-window  theorem
+
+ABCFormal.MovingWindow.exact_unitary_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) (vc : ℝ),
+  0 < vc →
+    ∃ P k,
+      B.GroundPole P ∧
+        B.CappedGround vc k ∧
+          ABCFormal.MovingWindow.UnitaryTwilight B P (fun x => ABCFormal.MovingGreen.boxedVector B)
+              B.boxedSource B.multiplier ∧
+            ABCFormal.MovingWindow.UnitaryTwilight B P (ABCFormal.MovingGreen.cappedVector B vc k)
+              (B.groundSource vc k)
+              (B.capMultiplier (fun q => k q ^ 2) fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q))
+
+ABCFormal.PaperProfileRealization.unitary_twilight_of_cells
+∀ (U : ℝ → ℝ) (x : ℕ → ℝ) (n : ℕ) {a d vc : ℝ},
+  0 < a →
+    0 < d →
+      0 < vc →
+        x 0 = 0 →
+          x n = d →
+            (∀ i < n, x i < x (i + 1)) →
+              (∀ i < n,
+                  ∃ f,
+                    ContinuousOn f (Set.Icc (x i) (x (i + 1))) ∧ Set.EqOn f U (Set.Ico (x i) (x (i + 1)))) →
+                (∀ t ∈ Set.Icc 0 d, 0 ≤ U t) →
+                  (∀ (s t : ℝ), 0 ≤ s → s < t → t ≤ d → 0 < ∫ (y : ℝ) in s..t, U y) →
+                    ∃ B,
+                      B.a = a ∧
+                        B.d = d ∧
+                          Set.EqOn B.U U (Set.Icc 0 d) ∧
+                            (∀ (q t : ℝ),
+                                ABCFormal.MovingEvolution.profilePotential B q t =
+                                  (Set.Icc a (a + d)).indicator (fun y => q ^ 2 * U (y - a)) t) ∧
+                              ∃ P k,
+                                B.GroundPole P ∧
+                                  B.CappedGround vc k ∧
+                                    Filter.Tendsto
+                                        (fun q =>
+                                          Real.log (1 / ABCFormal.ProfileModel.Barrier.Gamma P q) /
+                                            (q * ∫ (y : ℝ) in 0..d, √(U y)))
+                                        Filter.atTop (nhds 2) ∧
+                                      (∀ (J : ℝ → ℂ → ℂ) {j : ℝ},
+                                          0 < j →
+                                            Filter.Tendsto (fun q => ‖J q (P q)‖ / ‖J q 0‖) Filter.atTop
+                                                (nhds j) →
+                                              (∀ᶠ (q : ℝ) in Filter.atTop,
+                                                  ∀ (X : ℝ),
+                                                    3 < X ∧
+                                                        B.poleNorm P J q * Real.exp (-X / 2) =
+                                                          B.tailNorm J q *
+                                                            (ABCFormal.ProfileModel.Barrier.Gamma P q / X) ^
+                                                              (3 / 2) ↔
+                                                      X = B.twilight P J q) ∧
+                                                Filter.Tendsto
+                                                    (fun q =>
+                                                      B.twilight P J q / (q * ∫ (y : ℝ) in 0..d, √(U y)))
+                                                    Filter.atTop (nhds 10) ∧
+                                                  Filter.Tendsto
+                                                    (fun q =>
+                                                      B.twilight P J q /
+                                                        ∫ (y : ℝ) in 0..d, √(q ^ 2 * U y - (P q ^ 2).re))
+                                                    Filter.atTop (nhds 10)) ∧
+                                        ABCFormal.MovingWindow.UnitaryTwilight B P
+                                            (fun x => ABCFormal.MovingGreen.boxedVector B) B.boxedSource
+                                            B.multiplier ∧
+                                          ABCFormal.MovingWindow.UnitaryTwilight B P
+                                            (ABCFormal.MovingGreen.cappedVector B vc k) (B.groundSource vc k)
+                                            (B.capMultiplier (fun q => k q ^ 2) fun q =>
+                                              ABCFormal.ProfilePoleCap.rootH vc q (k q))
+
+## 5.2  lem:comparison  lemma
+
+ABCFormal.MovingHigh.outgoing_compare_sharp
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {p : ℂ},
+  p ≠ 0 →
+    |p.im| ≤ 2 →
+      ∀ (u : ABCFormal.ProfileBasis.State (fun t => q ^ 2 * B.U t) (p ^ 2)) {x : ℝ},
+        x ∈ Set.Icc 0 B.d →
+          ‖u.v x - Complex.I * p * u.y x‖ ≤
+            Real.exp (2 * B.d) * (‖u.v 0‖ + ‖p‖ * ‖u.y 0‖ + (‖u.y 0‖ + ‖u.v 0‖ / ‖p‖) * B.K q)
+
+ABCFormal.MovingHigh.wave_compare
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {p : ℂ},
+  p ≠ 0 →
+    |p.im| ≤ 2 →
+      ∀ (u : ABCFormal.ProfileBasis.State (fun t => q ^ 2 * B.U t) (p ^ 2)),
+        ∀ x ∈ Set.Icc 0 B.d,
+          ‖u.y x‖ ≤ (‖u.y 0‖ + ‖u.v 0‖ / ‖p‖) * Real.exp (2 * x) * ABCFormal.ProfileTransfer.c ⋯ q x
+
+## 5.3  lem:jost-bounds  lemma
+
+ABCFormal.MovingHigh.jost_slope_upper
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {p : ℂ},
+  |p.im| ≤ 2 →
+    p ≠ 0 →
+      ∀ {x : ℝ},
+        x ∈ Set.Icc 0 B.d →
+          ‖ABCFormal.ProfileEndpoint.jost (ABCFormal.ProfileTransfer.neumann ⋯ q)
+                  (ABCFormal.ProfileBasis.dirichlet ⋯ q) B.a x p‖ ≤
+              ABCFormal.MovingHigh.constHigh✝ B * (1 + B.K q / ‖p‖) ∧
+            ‖ABCFormal.ProfileEndpoint.slope (ABCFormal.ProfileTransfer.neumann ⋯ q)
+                  (ABCFormal.ProfileBasis.dirichlet ⋯ q) B.a x p‖ ≤
+              ABCFormal.MovingHigh.constHigh✝ B * (‖p‖ + B.K q)
+
+ABCFormal.MovingHigh.jost_flux
+∀ (B : ABCFormal.ProfileModel.Barrier) {q t : ℝ},
+  t ≠ 0 → 1 ≤ ABCFormal.MovingHigh.constHigh✝ B * (1 + B.K q / |t|) * ‖B.jost q ↑t‖
+
+ABCFormal.ProfileModel.Barrier.jost_physical_ne_zero
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {p : ℂ}, 0 ≤ p.im → B.jost q p ≠ 0
+
+ABCFormal.ProfileModel.Barrier.threshold_wall_pos
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ), 0 < B.Fzero q
+
+## 5.4  lem:high-strip  lemma
+
+ABCFormal.MovingHigh.jost_strip
+∀ (B : ABCFormal.ProfileModel.Barrier) (P : ℝ → ℂ) (w : ℝ),
+  0 < w →
+    Filter.Tendsto (fun q => B.K q ^ 2 * ABCFormal.ProfileModel.Barrier.Gamma P q) Filter.atTop (nhds w) →
+      ∃ M C,
+        1 ≤ M ∧
+          0 < C ∧
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (z : ℂ),
+                M ≤ z.re →
+                  |z.im| ≤ 2 * ABCFormal.ProfileModel.Barrier.Gamma P q →
+                    1 / (C * (1 + B.K q / √z.re)) ≤ ‖B.jost q (ABCFormal.rootEnergy z)‖ ∧
+                      1 / (C * (1 + B.K q / √z.re)) ≤ ‖B.jost q (-ABCFormal.rootEnergy z)‖
+
+## 5.5  lem:compact-strip  lemma
+
+ABCFormal.MovingLow.compact_strip
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ (M : ℝ),
+      (∃ c,
+          0 < c ∧
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (z : ℂ),
+                0 ≤ z.re →
+                  z.re ≤ M →
+                    z.im = -2 * ABCFormal.ProfileModel.Barrier.Gamma P q →
+                      c ≤ B.K q * ‖B.jost q (ABCFormal.rootEnergy z)‖ ∧
+                        c ≤ B.K q * ‖B.jost q (-ABCFormal.rootEnergy z)‖) ∧
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (z : ℂ),
+            0 ≤ z.re →
+              z.re ≤ M →
+                -2 * ABCFormal.ProfileModel.Barrier.Gamma P q ≤ z.im →
+                  z.im ≤ 0 →
+                    (B.jost q (ABCFormal.rootEnergy z) = 0 → z = P q ^ 2) ∧
+                      B.jost q (-ABCFormal.rootEnergy z) ≠ 0
+
+## 5.6  prop:green-rep  proposition
+
+ABCFormal.MovingEvolution.boxed_evolution_eq_green
+∀ (B : ABCFormal.ProfileModel.Barrier) (q t : ℝ),
+  ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+            { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+          (ABCFormal.MovingEvolution.boxedState B)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+    fun x => B.boxedGreenEvolution q x t
+
+ABCFormal.MovingEvolution.capped_evolution_eq_green
+∀ (B : ABCFormal.ProfileModel.Barrier) {e h : ℝ → ℝ} {q : ℝ} (hh : 0 < h q),
+  (B.regular q).v (↑(e q)) (B.a + B.d) + ↑(h q) * (B.regular q).y (↑(e q)) (B.a + B.d) = 0 →
+    ∀ (t : ℝ),
+      ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+              (ABCFormal.MovingEvolution.cappedState B e h q
+                hh)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+        fun x => B.capGreenEvolution e h q x t
+
+ABCFormal.PaperEvolution.boxed_uniform_energy
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ),
+  ABCFormal.PaperEvolution.UniformEnergyIntegral B.a (B.multiplier q)
+
+ABCFormal.PaperEvolution.capped_uniform_energy
+∀ (B : ABCFormal.ProfileModel.Barrier) {e h : ℝ → ℝ} {q : ℝ},
+  0 < h q →
+    (B.regular q).v (↑(e q)) (B.a + B.d) + ↑(h q) * (B.regular q).y (↑(e q)) (B.a + B.d) = 0 →
+      ABCFormal.PaperEvolution.UniformEnergyIntegral B.a (B.capMultiplier e h q)
+
+ABCFormal.PaperEvolution.boxed_spectral_representation
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ),
+  (∀ (t : ℝ),
+      ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+              (ABCFormal.MovingEvolution.boxedState B)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+        fun x => ABCFormal.PaperEvolution.spectralWave (B.multiplier q) (x, t)) ∧
+    TendstoUniformlyOn (ABCFormal.PaperEvolution.truncatedWave (B.multiplier q))
+      (ABCFormal.PaperEvolution.spectralWave (B.multiplier q)) Filter.atTop (Set.Icc 0 B.a ×ˢ Set.univ)
+
+ABCFormal.PaperEvolution.capped_spectral_representation
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    have e := fun q => k q ^ 2;
+    have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      (∀ (t : ℝ),
+          ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                    { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+                  (ABCFormal.MovingGreen.cappedVector B vc k
+                    q)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+            fun x => ABCFormal.PaperEvolution.spectralWave (B.capMultiplier e h q) (x, t)) ∧
+        TendstoUniformlyOn (ABCFormal.PaperEvolution.truncatedWave (B.capMultiplier e h q))
+          (ABCFormal.PaperEvolution.spectralWave (B.capMultiplier e h q)) Filter.atTop
+          (Set.Icc 0 B.a ×ˢ Set.univ)
+
+ABCFormal.MovingEvolution.fourierInv_dampedEvolutionMatrixElement
+∀ (barrier : ABCFormal.MovingEvolution.DirichletFamily) (q eta w : ℝ),
+  0 < eta →
+    ∀ (f g : ↥Twilight.HalfLineSpace),
+      FourierTransformInv.fourierInv
+          (ABCFormal.MovingEvolution.dampedEvolutionMatrixElement barrier q eta f g) w =
+        -Complex.I *
+          inner ℂ g ((ABCFormal.MovingEvolution.actualResolventJump barrier q (2 * Real.pi * w) eta) f)
+
+ABCFormal.MovingBoundary.scalarJump_eq_observed
+∀ (B : ABCFormal.ProfileModel.Barrier) (q E : ℝ) {η : ℝ},
+  0 < η →
+    ∀ {f : ℝ → ℂ} (hf : Continuous f) {h : ℝ} (hh : 0 < h) {s : Set ℝ} (hs : MeasurableSet s)
+      (hw : s ⊆ Set.Ioc 0 B.a),
+      have ψ := MeasureTheory.MemLp.toLp (ABCFormal.MovingGreen.prepared B f h) ⋯;
+      have w := s.indicator fun x => 1;
+      ABCFormal.MovingEvolution.scalarJump
+          { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q ψ
+          (MeasureTheory.indicatorConstLp 2 hs ⋯ 1) E η =
+        ABCFormal.MovingBoundary.observed B q f w h (ABCFormal.MovingBoundary.momentum true E η) -
+          ABCFormal.MovingBoundary.observed B q f w h (ABCFormal.MovingBoundary.momentum false E η)
+
+ABCFormal.MovingBoundary.observed_boundary_continuous
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {f w : ℝ → ℂ} {h : ℝ},
+  Continuous f →
+    0 < h →
+      MeasureTheory.IntegrableOn w (Set.Ioc 0 B.a) MeasureTheory.volume →
+        ∀ (upper : Bool),
+          Continuous fun v =>
+            ABCFormal.MovingBoundary.observed B q f w h (ABCFormal.MovingBoundary.momentum upper v.1 v.2)
+
+ABCFormal.MovingEvolution.evolution_eq_boundary_jump
+∀ (B : ABCFormal.MovingEvolution.DirichletFamily) (q : ℝ) (f g : ↥Twilight.HalfLineSpace) (J : ℝ → ℂ),
+  MeasureTheory.Integrable J MeasureTheory.volume →
+    (∀ (R : ℝ),
+        ∃ M,
+          ∀ᶠ (j : ℕ) in Filter.atTop,
+            ∀ (E : ℝ),
+              |E| ≤ R →
+                ‖ABCFormal.MovingEvolution.scalarJump B q f g E (ABCFormal.MovingEvolution.stoneHeight j)‖ ≤
+                  M) →
+      (∀ (E : ℝ),
+          Filter.Tendsto
+            (fun j =>
+              ABCFormal.MovingEvolution.scalarJump B q f g E (ABCFormal.MovingEvolution.stoneHeight j))
+            Filter.atTop (nhds (J E))) →
+        ∀ (t : ℝ),
+          inner ℂ g ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution B q t) f) =
+            1 / (2 * ↑Real.pi * Complex.I) * ∫ (E : ℝ), Complex.exp (-Complex.I * ↑E * ↑t) * J E
+
+ABCFormal.MovingEvolution.well_ae_from_tests
+∀ (a t : ℝ) (v : ↥Twilight.HalfLineSpace) (D : ℝ → ℝ → ℂ),
+  MeasureTheory.Integrable (Function.uncurry D)
+      ((MeasureTheory.volume.restrict (Set.Ioc 0 a)).prod (MeasureTheory.volume.restrict (Set.Ioi 0))) →
+    (∀ (s : Set ℝ),
+        MeasurableSet s →
+          s ⊆ Set.Ioc 0 a →
+            ∫ (x : ℝ) in s, ↑↑v x ∂Twilight.halfLineMeasure =
+              ∫ (E : ℝ) in Set.Ioi 0, ABCFormal.MovingEvolution.energyPhase E t * ∫ (x : ℝ) in s, D x E) →
+      ↑↑v =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 a)] fun x =>
+        ∫ (E : ℝ) in Set.Ioi 0, ABCFormal.MovingEvolution.energyPhase E t * D x E
+
+## 5.7  lem:bottom  lemma
+
+ABCFormal.ProfileModel.Barrier.bottom_box
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      ∀ x ∈ Set.Icc 0 B.a,
+        ∫ (E : ℝ) in Set.Ioi 0,
+            ‖ABCFormal.rootEnergy
+                  (ABCFormal.MovingContour.pt E (-(2 * ABCFormal.ProfileModel.Barrier.Gamma P q))) *
+                B.multiplier q x
+                  (ABCFormal.MovingContour.pt E (-(2 * ABCFormal.ProfileModel.Barrier.Gamma P q)))‖ ≤
+          B.K q ^ 8
+
+ABCFormal.ProfileModel.Barrier.bottom_cap
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {vc : ℝ},
+      0 < vc →
+        ∀ {k : ℝ → ℝ},
+          B.CappedGround vc k →
+            have e := fun q => k q ^ 2;
+            have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ x ∈ Set.Icc 0 B.a,
+                ∫ (E : ℝ) in Set.Ioi 0,
+                    ‖ABCFormal.rootEnergy
+                          (ABCFormal.MovingContour.pt E (-(2 * ABCFormal.ProfileModel.Barrier.Gamma P q))) *
+                        B.capMultiplier e h q x
+                          (ABCFormal.MovingContour.pt E (-(2 * ABCFormal.ProfileModel.Barrier.Gamma P q)))‖ ≤
+                  B.K q ^ 8
+
+ABCFormal.MovingBottom.robin_cancel
+∀ {p h u Y D : ℂ} {H : ℝ},
+  D - Complex.I * p * Y ≠ 0 →
+    D + Complex.I * p * Y ≠ 0 →
+      ‖(D - Complex.I * p * Y)⁻¹‖ ≤ H →
+        ‖(D + Complex.I * p * Y)⁻¹‖ ≤ H →
+          ‖p * u * (h * Y + D) / ((D - Complex.I * p * Y) * (D + Complex.I * p * Y))‖ ≤
+            (‖p * u‖ + ‖h‖ * ‖u‖) * H
+
+ABCFormal.MovingBottom.cap_denominator
+∀ {R e h δ : ℝ},
+  1 ≤ R →
+    2 * e ≤ R →
+      1 ≤ h →
+        0 < δ →
+          ∀ {z : ℂ},
+            0 ≤ z.re →
+              z.im = -δ → ‖((↑e - z) * (↑h ^ 2 + z))⁻¹‖ ≤ (2 + 1 / δ) * ABCFormal.MovingBottom.majorant R z.re
+
+ABCFormal.MovingBottom.capWeight_eventually
+∀ (B : ABCFormal.ProfileModel.Barrier) {k : ℝ → ℝ} {vc : ℝ},
+  0 < vc →
+    B.CappedGround vc k →
+      have e := fun q => k q ^ 2;
+      have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+      ∀ᶠ (q : ℝ) in Filter.atTop, ‖ABCFormal.MovingBottom.capWeight B e h q‖ * (1 + |h q|) ≤ B.K q
+
+## 5.8  prop:decomposition  proposition
+
+ABCFormal.ProfileModel.Barrier.boxed_exact_moving_cut
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      ∀ (t : ℝ),
+        0 ≤ t →
+          ∀ (x : ℝ),
+            B.boxedGreenEvolution q x t =
+              Complex.exp (-Complex.I * P q ^ 2 * ↑t) *
+                    (ABCFormal.ProfileBox.factor (P q) (B.spatialSlope q (P q)) (deriv (B.wall q) (P q)) *
+                        ABCFormal.ProfileBox.mode (P q) x *
+                      B.boxedSource q (P q)) +
+                  ABCFormal.ProfileModel.Barrier.movingCut B.multiplier P q x t +
+                ABCFormal.MovingContour.horizontal (fun z => ABCFormal.rootEnergy z * B.multiplier q x z)
+                  (2 * ABCFormal.ProfileModel.Barrier.Gamma P q) t
+
+ABCFormal.PaperEvolution.capped_closed_well_contour
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {k : ℝ → ℝ} {vc : ℝ},
+      B.CappedGround vc k →
+        have e := fun q => k q ^ 2;
+        have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+        have A := B.capMultiplier e h;
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (t : ℝ),
+            0 ≤ t →
+              ∀ x ∈ Set.Icc 0 B.a,
+                ABCFormal.fullFourier (fun z => ABCFormal.rootEnergy z * A q x z) t =
+                  Complex.exp (-Complex.I * P q ^ 2 * ↑t) *
+                        (ABCFormal.ProfileBox.factor (P q) (B.spatialSlope q (P q)) (deriv (B.wall q) (P q)) *
+                            ABCFormal.ProfileBox.mode (P q) x *
+                          B.capSource e h q (P q)) +
+                      ABCFormal.ProfileModel.Barrier.movingCut A P q x t +
+                    ABCFormal.MovingContour.horizontal (fun z => ABCFormal.rootEnergy z * A q x z)
+                      (2 * ABCFormal.ProfileModel.Barrier.Gamma P q) t
+
+ABCFormal.MovingContour.norm_horizontal_le
+∀ (ρ : ℂ → ℂ) (d t : ℝ),
+  ‖ABCFormal.MovingContour.horizontal ρ d t‖ ≤
+    Real.exp (-d * t) * ∫ (x : ℝ) in Set.Ioi 0, ‖ρ (ABCFormal.MovingContour.pt x (-d))‖
+
+## 5.9  lem:moving-vertical  lemma
+
+ABCFormal.ProfileModel.Barrier.moving_vertical_box
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ x ∈ Set.Icc 0 B.a,
+            ∀ (t : ℝ),
+              8 * B.action q ≤ ABCFormal.ProfileModel.Barrier.Gamma P q * t →
+                ‖↑(B.K q) ^ 2 *
+                      (t ^ (3 / 2) • ABCFormal.ProfileModel.Barrier.movingCut B.multiplier P q x t -
+                        ABCFormal.fourierLead (B.multiplier q x 0))‖ <
+                  ε
+
+ABCFormal.ProfileModel.Barrier.moving_vertical_cap
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {vc : ℝ},
+      0 < vc →
+        ∀ {k : ℝ → ℝ},
+          B.CappedGround vc k →
+            have A := B.capMultiplier (fun q => k q ^ 2) fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (q : ℝ) in Filter.atTop,
+                  ∀ x ∈ Set.Icc 0 B.a,
+                    ∀ (t : ℝ),
+                      8 * B.action q ≤ ABCFormal.ProfileModel.Barrier.Gamma P q * t →
+                        ‖↑(B.K q) ^ 2 *
+                              (t ^ (3 / 2) • ABCFormal.ProfileModel.Barrier.movingCut A P q x t -
+                                ABCFormal.fourierLead (A q x 0))‖ <
+                          ε
+
+ABCFormal.MovingProbability.coercive
+∀ {a : ℝ},
+  0 < a →
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (k : ℂ) in nhds ↑(ABCFormal.ProfileBox.freq a),
+          ∀ (c d : ℂ), C * max ‖c‖ ‖d‖ ^ 2 ≤ ABCFormal.MovingProbability.profileMass a k c d
+
+## 5.10  rem:fixed  remark
+
+ABCFormal.PaperEvolution.boxed_unitary_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ),
+  Filter.Tendsto
+    (fun t =>
+      ABCFormal.MovingWindow.errorNorm B.a
+        (fun x =>
+          t ^ (3 / 2) •
+            ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                      { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+                    (ABCFormal.MovingEvolution.boxedState B))
+              x)
+        fun x => ABCFormal.fourierLead (B.multiplier q x 0))
+    Filter.atTop (nhds 0)
+
+ABCFormal.PaperEvolution.capped_unitary_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      Filter.Tendsto
+        (fun t =>
+          ABCFormal.MovingWindow.errorNorm B.a
+            (fun x =>
+              t ^ (3 / 2) •
+                ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                          { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+                        (ABCFormal.MovingGreen.cappedVector B vc k q))
+                  x)
+            fun x =>
+            ABCFormal.fourierLead
+              (B.capMultiplier (fun s => k s ^ 2) (fun s => ABCFormal.ProfilePoleCap.rootH vc s (k s)) q x 0))
+        Filter.atTop (nhds 0)
+
+ABCFormal.ProfileEndpoint.axis_strip
+∀ {V : ℝ → ℝ} (f g : ABCFormal.ProfileTransfer.Column V) {a d : ℝ},
+  0 ≤ d →
+    (∀ (z : ℂ), f.y z 0 = 1 ∧ f.v z 0 = 0) →
+      (∀ (z : ℂ), g.y z 0 = 0 ∧ g.v z 0 = 1) →
+        ABCFormal.ProfileEndpoint.jost f g a d 0 ≠ 0 →
+          ∀ (X : ℝ),
+            ∃ r,
+              0 < r ∧
+                ∀ (z : ℂ), z.re ∈ Set.Icc 0 X → |z.im| ≤ r → ABCFormal.ProfileEndpoint.delta f g a d z ≠ 0
+
+ABCFormal.ProfileDetector.source_strong_L2
+∀ {V : ℝ → ℝ} (f g : ABCFormal.ProfileTransfer.Column V) {a d : ℝ},
+  0 ≤ a →
+    0 ≤ d →
+      (∀ (z : ℂ), f.y z 0 = 1 ∧ f.v z 0 = 0) →
+        (∀ (z : ℂ), g.y z 0 = 0 ∧ g.v z 0 = 1) →
+          ABCFormal.ProfileTransfer.FiniteProfile V →
+            ABCFormal.ProfileEndpoint.jost f g a d 0 ≠ 0 →
+              ∀ {J : ℂ → ℂ},
+                (∀ (z : ℂ), 0 ≤ z.re → AnalyticAt ℂ J z) →
+                  (∃ P B, 0 ≤ B ∧ ∀ (p : ℂ), P ≤ ‖p‖ → |p.im| ≤ 1 → ‖p‖ ^ 3 * ‖J (p ^ 2)‖ ≤ B) →
+                    Filter.Tendsto
+                      (fun t =>
+                        √(∫ (x : ℝ) in 0..a,
+                            ‖t ^ (3 / 2) •
+                                    ABCFormal.fullFourier
+                                      (fun z =>
+                                        ABCFormal.rootEnergy z *
+                                          ABCFormal.ProfileEndpoint.sourceDensity f g a d x J z)
+                                      t -
+                                  ABCFormal.fourierLead
+                                    (ABCFormal.ProfileEndpoint.sourceDensity f g a d x J 0)‖ ^
+                              2))
+                      Filter.atTop (nhds 0)
+
+ABCFormal.ProfileModel.Barrier.boxedGreenEvolution_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ),
+  Filter.Tendsto
+    (fun t =>
+      √(∫ (x : ℝ) in 0..B.a,
+          ‖t ^ (3 / 2) • B.boxedGreenEvolution q x t - ABCFormal.fourierLead (B.multiplier q x 0)‖ ^ 2))
+    Filter.atTop (nhds 0)
+
+ABCFormal.ProfileModel.Barrier.capped_ground_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) {vc : ℝ} {k : ℝ → ℝ},
+  B.CappedGround vc k →
+    have e := fun q => k q ^ 2;
+    have h := fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q);
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      Filter.Tendsto
+          (fun t =>
+            √(∫ (x : ℝ) in 0..B.a,
+                ‖t ^ (3 / 2) • B.capGreenEvolution e h q x t -
+                      ABCFormal.fourierLead (B.capMultiplier e h q x 0)‖ ^
+                  2))
+          Filter.atTop (nhds 0) ∧
+        √(∫ (x : ℝ) in 0..B.a, ‖ABCFormal.fourierLead (B.capMultiplier e h q x 0)‖ ^ 2) =
+          B.tailNorm (B.groundSource vc k) q
+
+ABCFormal.PaperEvolution.matched_unitary_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) {e h : ℝ → ℝ} {q : ℝ} (hh : 0 < h q),
+  (B.regular q).v (↑(e q)) (B.a + B.d) + ↑(h q) * (B.regular q).y (↑(e q)) (B.a + B.d) = 0 →
+    Filter.Tendsto
+      (fun t =>
+        ABCFormal.MovingWindow.errorNorm B.a
+          (fun x =>
+            t ^ (3 / 2) •
+              ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                        { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+                      (ABCFormal.MovingEvolution.cappedState B e h q hh))
+                x)
+          fun x => ABCFormal.fourierLead (B.capMultiplier e h q x 0))
+      Filter.atTop (nhds 0)
+
+ABCFormal.PaperEvolution.matched_lead_ne_zero
+∀ (B : ABCFormal.ProfileModel.Barrier) {e h : ℝ → ℝ} {q x : ℝ},
+  0 < h q →
+    0 ≤ e q →
+      (B.regular q).v (↑(e q)) (B.a + B.d) + ↑(h q) * (B.regular q).y (↑(e q)) (B.a + B.d) = 0 →
+        (B.regular q).y (↑(e q)) (B.a + B.d) ≠ 0 →
+          0 < x → ABCFormal.fourierLead (B.capMultiplier e h q x 0) ≠ 0
+
+## 6.1  cor:square  corollary
+
+ABCFormal.PaperSquare.square_transfer
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  (B.U = fun x => 1) →
+    ∀ {q : ℝ},
+      0 < q →
+        B.action q = q * B.d ∧
+          B.K q = q * Real.sinh (q * B.d) ∧ B.Fzero q = Real.cosh (q * B.d) + B.a * q * Real.sinh (q * B.d)
+
+ABCFormal.PaperSquare.width_prefactor
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  (B.U = fun x => 1) →
+    ∀ {P : ℝ → ℂ},
+      B.GroundPole P →
+        Filter.Tendsto (fun q => ABCFormal.ProfileModel.Barrier.Gamma P q * q ^ 2 * Real.exp (2 * q * B.d))
+          Filter.atTop (nhds (16 * ABCFormal.ProfileBox.freq B.a ^ 3 / B.a))
+
+ABCFormal.PaperSquare.lambert_lower_characterization
+∀ {D : ℝ},
+  ABCFormal.Action.balance 3 < D →
+    ∀ (w : ℝ), w < -1 ∧ w * Real.exp w = -Real.exp (-D / 3) / 3 ↔ w = -ABCFormal.Action.lateRoot D / 3
+
+ABCFormal.PaperSquare.physical_time_conversion
+∀ {X Γ κ κR : ℝ → ℝ} {d hbar : ℝ},
+  0 < d →
+    0 < hbar →
+      (∀ᶠ (q : ℝ) in Filter.atTop, 0 < Γ q) →
+        (∀ᶠ (q : ℝ) in Filter.atTop, 0 < κ q) →
+          Filter.Tendsto (fun q => X q / (κ q * d / hbar)) Filter.atTop (nhds 10) →
+            Filter.Tendsto (fun q => κR q / κ q) Filter.atTop (nhds 1) →
+              Filter.Tendsto (fun q => X q / Γ q / (10 * κ q * d / (hbar * Γ q))) Filter.atTop (nhds 1) ∧
+                Filter.Tendsto (fun q => X q / Γ q / (10 * κR q * d / (hbar * Γ q))) Filter.atTop (nhds 1)
+
+ABCFormal.MovingWindow.exact_unitary_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) (vc : ℝ),
+  0 < vc →
+    ∃ P k,
+      B.GroundPole P ∧
+        B.CappedGround vc k ∧
+          ABCFormal.MovingWindow.UnitaryTwilight B P (fun x => ABCFormal.MovingGreen.boxedVector B)
+              B.boxedSource B.multiplier ∧
+            ABCFormal.MovingWindow.UnitaryTwilight B P (ABCFormal.MovingGreen.cappedVector B vc k)
+              (B.groundSource vc k)
+              (B.capMultiplier (fun q => k q ^ 2) fun q => ABCFormal.ProfilePoleCap.rootH vc q (k q))
+
+ABCFormal.PaperSquare.prepared_ratio_prefactor
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  (B.U = fun x => 1) →
+    ∀ {vc : ℝ},
+      0 < vc →
+        ∀ {P : ℝ → ℂ} {k : ℝ → ℝ},
+          B.GroundPole P →
+            B.CappedGround vc k →
+              ∀ {J : ℝ → ℂ → ℂ},
+                J ∈ {B.boxedSource, B.groundSource vc k} →
+                  Filter.Tendsto
+                    (fun q => B.tailNorm J q / B.poleNorm P J q * (q ^ 2 * Real.exp (2 * q * B.d)))
+                    Filter.atTop (nhds (4 * B.a / (Real.pi * √(6 * Real.pi))))
+
+ABCFormal.PaperSquare.incoming_energy_derivative
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {p : ℂ},
+  0 < p.re →
+    0 ≤ (p ^ 2).re →
+      deriv (B.wall q) p ≠ 0 →
+        HasDerivAt (fun z => ABCFormal.PaperSquare.incoming B q (ABCFormal.rootEnergy z))
+          (Complex.I * deriv (B.wall q) p / (2 * p)) (p ^ 2)
+
+ABCFormal.PaperSquare.lambert_log_scale
+∀ {S A d Γ : ℝ → ℝ},
+  Filter.Tendsto S Filter.atTop Filter.atTop →
+    (∀ᶠ (q : ℝ) in Filter.atTop, 0 < A q ∧ 0 < d q ∧ 0 < Γ q) →
+      Filter.Tendsto (fun q => Real.log (A q / d q) / S q) Filter.atTop (nhds 2) →
+        Filter.Tendsto (fun q => Real.log (1 / Γ q) / S q) Filter.atTop (nhds 2) →
+          Filter.Tendsto (fun q => Real.log |-Γ q * (d q / A q) ^ (2 / 3) / 3| / S q) Filter.atTop
+            (nhds (-10 / 3))
+
+ABCFormal.PaperSquare.zero_columns
+∀ (proofU : ABCFormal.ProfileTransfer.FiniteProfile fun x => 1) {q x : ℝ},
+  0 < q →
+    0 ≤ x →
+      ABCFormal.ProfileTransfer.c proofU q x = Real.cosh (q * x) ∧
+        ABCFormal.ProfileTransfer.v proofU q x = q * Real.sinh (q * x) ∧
+          ((ABCFormal.ProfileBasis.dirichlet proofU q).y 0 x).re = Real.sinh (q * x) / q ∧
+            ((ABCFormal.ProfileBasis.dirichlet proofU q).v 0 x).re = Real.cosh (q * x)
+
+## 7.1  lem:offset-basic  lemma
+
+ABCFormal.PaperOffset.matched_green_jump
+∀ {s b L : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        ∀ (p : ℝ) (X Y : ABCFormal.CapWave.CapSite),
+          (ABCFormal.CapWave.capGreen s b L (↑p ^ 2) (↑p) X Y -
+                ABCFormal.CapWave.capGreen s b L (↑p ^ 2) (-↑p) X Y) /
+              (2 * ↑Real.pi * Complex.I) =
+            ↑p * ABCFormal.CapWave.capRegularWave s b L (↑p ^ 2) X *
+                ABCFormal.CapWave.capRegularWave s b L (↑p ^ 2) Y /
+              (↑Real.pi * ABCFormal.Square.delta s b L (↑p ^ 2))
+
+ABCFormal.CapWave.capSpectrum_identity
+∀ {s b L a K : ℝ},
+  0 < K →
+    b ^ 2 - K ^ 2 = a ^ 2 + s ^ 2 →
+      a * Real.cos a = -K * Real.sin a →
+        ∀ (z : ℂ),
+          ↑K ^ 2 + z ≠ 0 →
+            (↑(a ^ 2 + s ^ 2) - z) * (↑K ^ 2 + z) * ABCFormal.CapWave.capSpectrum s b L a K z =
+              ↑b ^ 2 * ↑(Real.sin a * Real.exp (-(K * L))) *
+                (↑K * ABCFormal.Square.U s b L z + ABCFormal.Square.V s b L z)
+
+ABCFormal.CapWave.cap_double_green_positive
+∀ {s b L K : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        0 < K →
+          ∀ (a : ℝ) {p : ℝ},
+            0 < p →
+              ABCFormal.CapWave.capDoubleGreenJump s b L a K ↑p =
+                2 * ↑Real.pi * Complex.I * ↑p * ABCFormal.CapWave.capSurvivalFactor s b L a K (↑p ^ 2)
+
+ABCFormal.PaperOffset.cap_matching_unique
+∀ {q : ℝ},
+  Real.pi < q →
+    have a := Twilight.asymptoticReferenceRoot q;
+    a ∈ Set.Ioo (Real.pi / 2) Real.pi ∧
+      ∀ k ∈ Set.Ioo (Real.pi / 2) Real.pi, k * Real.cos k = -Twilight.barrierMomentum q k * Real.sin k ↔ k = a
+
+ABCFormal.PaperOffset.cap_ground_realization
+∀ {q : ℝ},
+  Real.pi < q →
+    have a := Twilight.asymptoticReferenceRoot q;
+    have h := Twilight.barrierMomentum q a;
+    have u := ABCFormal.PaperOffset.capMode a h;
+    have v := ABCFormal.PaperOffset.capVelocity a h;
+    (∃ U,
+        (↑↑U =ᵐ[Twilight.halfLineMeasure] fun x => ↑(u x)) ∧
+          ‖U‖ = 1 ∧ (U, ↑(a ^ 2) • U) ∈ (ABCFormal.PaperOffset.plateauHamiltonian q).graph) ∧
+      (∃ z ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+          ↑↑z.1 =ᵐ[ABCFormal.PaperCriteriaForm.μ] u ∧
+            ↑↑z.2 =ᵐ[ABCFormal.PaperCriteriaForm.μ] v ∧
+              ∫ (x : ℝ), v x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ),
+                    ABCFormal.PaperOffset.plateauPotential q x * u x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ =
+                a ^ 2) ∧
+        ∀ A ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+          ∀ B ∈ ABCFormal.PaperCriteriaForm.dirichletFormDomain,
+            a ^ 2 *
+                (∫ (x : ℝ), ↑↑A.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ), ↑↑B.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ) ≤
+              ∫ (x : ℝ), ↑↑A.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ), ↑↑B.2 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                (∫ (x : ℝ),
+                    ABCFormal.PaperOffset.plateauPotential q x * ↑↑A.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ +
+                  ∫ (x : ℝ),
+                    ABCFormal.PaperOffset.plateauPotential q x * ↑↑B.1 x ^ 2 ∂ABCFormal.PaperCriteriaForm.μ)
+
+ABCFormal.PaperOffsetColumns.kernel_at_sites
+∀ (s b L : ℝ),
+  0 < L →
+    ∀ (p : ℂ),
+      ABCFormal.Square.V s b L (p ^ 2) - Complex.I * p * ABCFormal.Square.U s b L (p ^ 2) ≠ 0 →
+        ∀ (X Y : ABCFormal.CapWave.CapSite),
+          ABCFormal.PaperOffsetColumns.admissible L X →
+            ABCFormal.PaperOffsetColumns.admissible L Y →
+              ABCFormal.PaperGreen.kernel (ABCFormal.PaperOffsetColumns.companion s b L)
+                  (ABCFormal.PaperOffsetColumns.regular s b L) (1 + L) p
+                  (ABCFormal.CapWave.CapSite.position L X) (ABCFormal.CapWave.CapSite.position L Y) =
+                ABCFormal.CapWave.capGreen s b L (p ^ 2) p X Y
+
+ABCFormal.PaperOffset.below_floor_resolvent
+∀ (s q L : ℝ) {w : ℝ},
+  w < 0 →
+    have H := ABCFormal.PaperOffset.shiftedHamiltonian s q L;
+    ∀ (f : ↥Twilight.HalfLineSpace), ∃! u, ↑H u - ↑w • ↑u = f ∧ ‖↑u‖ ≤ 1 / -w * ‖f‖
+
+ABCFormal.Square.capFullOverlap_eq
+∀ {s b L k K : ℝ},
+  0 < b →
+    0 < K →
+      0 < k ^ 2 + s ^ 2 →
+        b ^ 2 - K ^ 2 = k ^ 2 + s ^ 2 →
+          k * Real.cos k = -K * Real.sin k →
+            ABCFormal.Square.capFullOverlap s b L k K =
+              b ^ 2 * (Real.sin k * Real.exp (-(K * L))) / (k ^ 2 + s ^ 2) *
+                (ABCFormal.Square.capTransfer s b L / K + ABCFormal.Square.slope s b L / K ^ 2)
+
+ABCFormal.CapWave.capSpectrum_spatial
+∀ {p : ℂ},
+  p ≠ 0 →
+    ∀ (s b L a K : ℝ),
+      |p.im| < K →
+        ABCFormal.CapWave.capSpectrum s b L a K (p ^ 2) =
+          ((∫ (y : ℝ) in 0..1, ABCFormal.Square.well s y (p ^ 2) * ↑(Real.sin (a * y))) +
+              ∫ (y : ℝ) in 0..L, ABCFormal.Square.U s b y (p ^ 2) * ↑(Real.sin a * Real.exp (-(K * y)))) +
+            ∫ (y : ℝ) in Set.Ioi 0,
+              (ABCFormal.Square.U s b L (p ^ 2) * Twilight.energyBarrierCosine (↑y) (-p ^ 2) +
+                  ABCFormal.Square.V s b L (p ^ 2) * Twilight.energyBarrierSine (↑y) (-p ^ 2)) *
+                ↑(Real.sin a * Real.exp (-(K * L)) * Real.exp (-(K * y)))
+
+ABCFormal.Square.delta_pos_real
+∀ {s β L e : ℝ}, 0 ≤ s → 0 < β → 0 < L → 0 ≤ e → 0 < (ABCFormal.Square.delta s β L ↑e).re
+
+## 7.2  lem:offset-high  lemma
+
+ABCFormal.Square.high_strip_control
+∀ (s β L : ℝ),
+  ∃ R C,
+    1 ≤ R ∧
+      0 < C ∧
+        ∀ (z : ℂ),
+          R ≤ z.re →
+            |z.im| ≤ 1 →
+              1 / 2 ≤ ‖ABCFormal.Square.delta s β L z‖ ∧
+                ‖Twilight.energySqrt z * (2 * ABCFormal.Square.survivalFactor s β L z)‖ ≤ C / z.re ^ 2
+
+ABCFormal.PaperOffset.high_energy_numerators
+∀ {s b L a K : ℝ},
+  0 < K →
+    0 < √(ABCFormal.CapWave.capNormSq a K) →
+      b ^ 2 - K ^ 2 = a ^ 2 + s ^ 2 →
+        a * Real.cos a = -K * Real.sin a →
+          ∃ R C,
+            1 ≤ R ∧
+              0 ≤ C ∧
+                ∀ (z : ℂ),
+                  R ≤ z.re →
+                    |z.im| ≤ 1 →
+                      1 / 2 ≤ ‖ABCFormal.Square.delta s b L z‖ ∧
+                        ∀ x ∈ Set.Icc 0 1,
+                          Real.pi * ‖ABCFormal.Square.delta s b L z‖ *
+                              (‖Twilight.energySqrt z * (2 * ABCFormal.Square.survivalFactor s b L z)‖ +
+                                  ‖Twilight.energySqrt z * ABCFormal.CapWave.capSurvivalFactor s b L a K z‖ +
+                                ‖Twilight.energySqrt z * ABCFormal.CapWave.capPointFactor s b L x a K z‖) ≤
+                            C / z.re ^ 2
+
+## 7.3  prop:Bendpoint  proposition
+
+ABCFormal.Square.full_ground_survival_endpoint
+∀ {s β L : ℝ},
+  0 ≤ s →
+    0 < β →
+      0 < L →
+        ABCFormal.fourierLead (2 * ABCFormal.Square.survivalFactor s β L 0) ≠ 0 ∧
+          Filter.Tendsto
+            (fun t =>
+              t ^ (3 / 2) •
+                ABCFormal.fullFourier
+                  (fun z => Twilight.energySqrt z * (2 * ABCFormal.Square.survivalFactor s β L z)) t)
+            Filter.atTop (nhds (ABCFormal.fourierLead (2 * ABCFormal.Square.survivalFactor s β L 0)))
+
+ABCFormal.CapWave.capped_first_full_endpoints
+∀ {s L x : ℝ},
+  0 ≤ s →
+    0 < L →
+      0 < x →
+        ∀ᶠ (b : ℝ) in Filter.atTop,
+          have property := fun A =>
+            ABCFormal.fourierLead (A 0) ≠ 0 ∧
+              Filter.Tendsto
+                (fun t => t ^ (3 / 2) • ABCFormal.fullFourier (fun z => Twilight.energySqrt z * A z) t)
+                Filter.atTop (nhds (ABCFormal.fourierLead (A 0)));
+          property
+              (ABCFormal.CapWave.capPointFactor s b L x (ABCFormal.CapWave.capA s b)
+                (ABCFormal.CapWave.capK s b)) ∧
+            property
+              (ABCFormal.CapWave.capSurvivalFactor s b L (ABCFormal.CapWave.capA s b)
+                (ABCFormal.CapWave.capK s b))
+
+ABCFormal.PaperOffset.physical_endpoint
+∀ {ρ : ℂ → ℂ} {C : ℂ},
+  Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.fullFourier ρ t) Filter.atTop (nhds C) →
+    ∀ (s : ℝ),
+      Filter.Tendsto
+        (fun t =>
+          t ^ (3 / 2) •
+            (Complex.exp (-(Complex.I * ↑s ^ 2 * ↑t)) * ABCFormal.PaperOffset.physicalFourier s ρ t))
+        Filter.atTop (nhds C)
+
+ABCFormal.PaperOffset.physical_boxed_endpoint
+∀ {s q L : ℝ},
+  0 ≤ s →
+    0 < q →
+      0 < L →
+        have b := √(q ^ 2 + s ^ 2);
+        have B :=
+          ABCFormal.MovingEvolution.DirichletFamily.fixed
+            (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯;
+        ‖ABCFormal.PaperOffset.boxVec‖ = 1 ∧
+          ABCFormal.fourierLead (2 * ABCFormal.Square.survivalFactor s b L 0) ≠ 0 ∧
+            Filter.Tendsto
+              (fun t =>
+                t ^ (3 / 2) •
+                  (Complex.exp (-(Complex.I * ↑s ^ 2 * ↑t)) *
+                    inner ℂ ABCFormal.PaperOffset.boxVec
+                      ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution B 0 t)
+                        ABCFormal.PaperOffset.boxVec)))
+              Filter.atTop (nhds (ABCFormal.fourierLead (2 * ABCFormal.Square.survivalFactor s b L 0)))
+
+ABCFormal.PaperOffset.CapSolve.physical_capped_endpoint
+∀ {s L : ℝ},
+  0 ≤ s →
+    ∀ (hL : 0 < L),
+      ∀ᶠ (b : ℝ) in Filter.atTop,
+        ∃ (hh : 0 < ABCFormal.CapWave.capK s b),
+          have q := ABCFormal.CapWave.capHeight s b;
+          have a := ABCFormal.CapWave.capA s b;
+          let h := ABCFormal.CapWave.capK s b;
+          have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+          have H :=
+            ABCFormal.MovingEvolution.DirichletFamily.fixed
+              (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯;
+          have C := ABCFormal.fourierLead (ABCFormal.CapWave.capSurvivalFactor s b L a h 0);
+          ‖f‖ = 1 ∧
+            (f, ↑(a ^ 2) • f) ∈ (ABCFormal.PaperOffset.plateauHamiltonian q).graph ∧
+              C ≠ 0 ∧
+                Filter.Tendsto
+                  (fun t =>
+                    t ^ (3 / 2) •
+                      (Complex.exp (-Complex.I * ↑s ^ 2 * ↑t) *
+                        inner ℂ f ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution H 0 t) f)))
+                  Filter.atTop (nhds C)
+
+ABCFormal.PaperOffset.CapSolve.physical_capped_point_endpoint
+∀ {s L x : ℝ},
+  0 ≤ s →
+    ∀ (hL : 0 < L),
+      x ∈ Set.Ioo 0 1 →
+        ∀ᶠ (b : ℝ) in Filter.atTop,
+          ∃ (hh : 0 < ABCFormal.CapWave.capK s b),
+            have q := ABCFormal.CapWave.capHeight s b;
+            have a := ABCFormal.CapWave.capA s b;
+            let h := ABCFormal.CapWave.capK s b;
+            have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+            have H :=
+              ABCFormal.MovingEvolution.DirichletFamily.fixed
+                (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯;
+            have C := ABCFormal.fourierLead (ABCFormal.CapWave.capPointFactor s b L x a h 0);
+            ‖f‖ = 1 ∧
+              (f, ↑(a ^ 2) • f) ∈ (ABCFormal.PaperOffset.plateauHamiltonian q).graph ∧
+                (∀ (t : ℝ),
+                    ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution H 0 t)
+                              f) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 1)]
+                        ABCFormal.PaperOffset.CapSolve.physicalWell s b L a h t ∧
+                      ContinuousOn (ABCFormal.PaperOffset.CapSolve.physicalWell s b L a h t) (Set.Icc 0 1)) ∧
+                  C ≠ 0 ∧
+                    Filter.Tendsto
+                      (fun t =>
+                        t ^ (3 / 2) •
+                          (Complex.exp (-Complex.I * ↑s ^ 2 * ↑t) *
+                            ABCFormal.PaperOffset.CapSolve.physicalWell s b L a h t x))
+                      Filter.atTop (nhds C)
+
+ABCFormal.PaperOffset.CapSolve.actual_resolvent
+∀ {s b L a h : ℝ} (hL : 0 < L) (hh : 0 < h),
+  b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+    a * Real.cos a = -h * Real.sin a →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ∀ (hz : (p ^ 2).im ≠ 0),
+            ABCFormal.Square.V s b L (p ^ 2) - Complex.I * p * ABCFormal.Square.U s b L (p ^ 2) ≠ 0 →
+              have f := MeasureTheory.MemLp.toLp (ABCFormal.PaperOffset.CapSolve.source L a h) ⋯;
+              ↑↑((ABCFormal.MovingEvolution.halfLineResolvent
+                        (ABCFormal.MovingEvolution.DirichletFamily.fixed
+                          (ABCFormal.PaperOffset.CapSolve.potential s b L) ⋯)
+                        0 (p ^ 2) hz)
+                      f) =ᵐ[Twilight.halfLineMeasure]
+                ABCFormal.PaperOffset.CapSolve.value s b L a h p
+
+ABCFormal.PaperOffset.CapSolve.physical_scalar
+∀ {s b L a h : ℝ} (hL : 0 < L) (hh : 0 < h),
+  b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+    a * Real.cos a = -h * Real.sin a →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ∀ (hz : (p ^ 2).im ≠ 0),
+            ABCFormal.Square.V s b L (p ^ 2) - Complex.I * p * ABCFormal.Square.U s b L (p ^ 2) ≠ 0 →
+              have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+              inner ℂ f
+                  ((ABCFormal.MovingEvolution.halfLineResolvent (ABCFormal.PaperOffset.CapSolve.family s b L)
+                      0 (p ^ 2) hz)
+                    f) =
+                ABCFormal.PaperOffset.CapSolve.scalar s b L a h p
+
+ABCFormal.PaperOffset.CapSolve.scalar_regularized_jump
+∀ {s b L a h : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        0 < a →
+          0 < h →
+            b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+              a * Real.cos a = -h * Real.sin a →
+                ∀ {t : ℝ},
+                  0 ≤ t →
+                    ∃ P M,
+                      AnalyticAt ℂ P ↑t ∧
+                        AnalyticAt ℂ M (-↑t) ∧
+                          (∀ᶠ (p : ℂ) in nhds ↑t,
+                              ABCFormal.PaperOffset.CapSolve.E s a - p ^ 2 ≠ 0 →
+                                P p = ABCFormal.PaperOffset.CapSolve.scalar s b L a h p) ∧
+                            (∀ᶠ (p : ℂ) in nhds (-↑t),
+                                ABCFormal.PaperOffset.CapSolve.E s a - p ^ 2 ≠ 0 →
+                                  M p = ABCFormal.PaperOffset.CapSolve.scalar s b L a h p) ∧
+                              P ↑t - M (-↑t) =
+                                2 * ↑Real.pi * Complex.I * ↑t *
+                                  ABCFormal.CapWave.capSurvivalFactor s b L a h (↑t ^ 2)
+
+ABCFormal.PaperOffset.boxed_unitary_fourier
+∀ {s b L : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        ∀ (t : ℝ),
+          inner ℂ ABCFormal.PaperOffset.boxVec
+              ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution (ABCFormal.PaperOffset.offsetFamily s b L)
+                  0 t)
+                ABCFormal.PaperOffset.boxVec) =
+            ABCFormal.fullFourier
+              (fun z => Twilight.energySqrt z * (2 * ABCFormal.Square.survivalFactor s b L z)) t
+
+ABCFormal.PaperOffset.CapSolve.capped_unitary_survival
+∀ {s b L a h : ℝ},
+  0 ≤ s →
+    0 < b →
+      ∀ (hL : 0 < L),
+        0 < a →
+          ∀ (hh : 0 < h),
+            0 < √(ABCFormal.CapWave.capNormSq a h) →
+              b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+                a * Real.cos a = -h * Real.sin a →
+                  ∀ (t : ℝ),
+                    have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+                    inner ℂ f
+                        ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                            (ABCFormal.PaperOffset.CapSolve.family s b L) 0 t)
+                          f) =
+                      ABCFormal.fullFourier
+                        (fun z => Twilight.energySqrt z * ABCFormal.CapWave.capSurvivalFactor s b L a h z) t
+
+ABCFormal.PaperOffset.physical_boxed_survival
+∀ {s b q L : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        b ^ 2 = q ^ 2 + s ^ 2 →
+          ∀ (t : ℝ),
+            have B :=
+              ABCFormal.MovingEvolution.DirichletFamily.fixed
+                (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯;
+            inner ℂ ABCFormal.PaperOffset.boxVec
+                ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution B 0 t) ABCFormal.PaperOffset.boxVec) =
+              Complex.exp (Complex.I * ↑s ^ 2 * ↑t) *
+                ABCFormal.fullFourier
+                  (fun z => Twilight.energySqrt z * (2 * ABCFormal.Square.survivalFactor s b L z)) t
+
+ABCFormal.PaperOffset.CapSolve.physical_capped_survival
+∀ {s b L q a h : ℝ},
+  0 ≤ s →
+    0 < b →
+      ∀ (hL : 0 < L),
+        0 < a →
+          ∀ (hh : 0 < h),
+            0 < √(ABCFormal.CapWave.capNormSq a h) →
+              b ^ 2 = q ^ 2 + s ^ 2 →
+                b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+                  a * Real.cos a = -h * Real.sin a →
+                    ∀ (t : ℝ),
+                      have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+                      have H :=
+                        ABCFormal.MovingEvolution.DirichletFamily.fixed
+                          (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯;
+                      inner ℂ f ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution H 0 t) f) =
+                        Complex.exp (Complex.I * ↑s ^ 2 * ↑t) *
+                          ABCFormal.fullFourier
+                            (fun z => Twilight.energySqrt z * ABCFormal.CapWave.capSurvivalFactor s b L a h z)
+                            t
+
+ABCFormal.PaperOffset.well_representative_unique
+∀ (v : ↥Twilight.HalfLineSpace) {f g : ℝ → ℂ},
+  ↑↑v =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 1)] f →
+    ↑↑v =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 1)] g →
+      ContinuousOn f (Set.Icc 0 1) → ContinuousOn g (Set.Icc 0 1) → Set.EqOn f g (Set.Icc 0 1)
+
+ABCFormal.PaperOffset.CapSolve.tested_boundary
+∀ {s b L a h : ℝ},
+  0 ≤ s →
+    0 < b →
+      ∀ (hL : 0 < L),
+        0 < a →
+          ∀ (hh : 0 < h),
+            b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+              a * Real.cos a = -h * Real.sin a →
+                ∀ {S : Set ℝ} (hS : MeasurableSet S) (sub : S ⊆ Set.Ioc 0 1) {w : ℝ},
+                  0 ≤ w →
+                    have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+                    have g := MeasureTheory.indicatorConstLp 2 hS ⋯ 1;
+                    Filter.Tendsto
+                      (fun v =>
+                        ABCFormal.MovingEvolution.scalarJump (ABCFormal.PaperOffset.CapSolve.family s b L) 0 f
+                          g v.2 (ABCFormal.MovingEvolution.stoneHeight v.1))
+                      (Filter.atTop ×ˢ nhds w)
+                      (nhds
+                        (2 * ↑Real.pi * Complex.I *
+                          (↑√w * ∫ (x : ℝ) in S, ABCFormal.CapWave.capPointFactor s b L x a h ↑w)))
+
+ABCFormal.PaperEnergyTranslation.offset_unitary
+∀ (s q L t : ℝ) (f : ↥Twilight.HalfLineSpace),
+  (ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+        (ABCFormal.MovingEvolution.DirichletFamily.fixed
+          (ABCFormal.PaperEnergyTranslation.physicalPotential s q L) ⋯)
+        0 t)
+      f =
+    Complex.exp (Complex.I * ↑s ^ 2 * ↑t) •
+      (ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+          (ABCFormal.MovingEvolution.DirichletFamily.fixed (ABCFormal.PaperOffset.shiftedPotential s q L) ⋯) 0
+          t)
+        f
+
+## 7.4  thm:Bcross  theorem
+
+ABCFormal.boxed_crossing_per_resonance_action
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              ABCFormal.OffsetPole.denominator (k b) (ABCFormal.OffsetBranch.exterior (↑s) (k b))
+                  (Twilight.rightBarrierRoot b (ABCFormal.OffsetBranch.exterior (↑s) (k b))) ↑L =
+                0) ∧
+            Filter.Tendsto
+              (fun b =>
+                ABCFormal.OffsetResult.lifetimeCount s L b (k b) / (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+              Filter.atTop (nhds 10)
+
+ABCFormal.CapWave.capped_survival_resonance_action
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              Filter.Tendsto
+                (fun t =>
+                  (k b ^ 2 - t ^ 2) *
+                    ABCFormal.CapWave.capJump s b L (ABCFormal.CapWave.capA s b) (ABCFormal.CapWave.capK s b)
+                      t)
+                (nhdsWithin (k b) {k b}ᶜ) (nhds (ABCFormal.CapWave.cappedResidue s L b (k b)))) ∧
+            Filter.Tendsto (fun b => ABCFormal.CapWave.cappedResidue s L b (k b)) Filter.atTop (nhds 1) ∧
+              Filter.Tendsto
+                (fun b =>
+                  ABCFormal.Action.lateRoot
+                      (ABCFormal.Action.balanceData ‖ABCFormal.CapWave.cappedResidue s L b (k b)‖
+                        ‖ABCFormal.fourierLead
+                            (ABCFormal.CapWave.capSurvivalFactor s b L (ABCFormal.CapWave.capA s b)
+                              (ABCFormal.CapWave.capK s b) 0)‖
+                        (Twilight.outgoingEnergyWidth (k b))) /
+                    (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+                Filter.atTop (nhds 10)
+
+ABCFormal.PaperOffset.common_scalar_crossings
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              ABCFormal.OffsetPole.denominator (k b) (ABCFormal.OffsetBranch.exterior (↑s) (k b))
+                  (Twilight.rightBarrierRoot b (ABCFormal.OffsetBranch.exterior (↑s) (k b))) ↑L =
+                0) ∧
+            Filter.Tendsto (fun b => Twilight.outgoingEnergyWidth (k b) * b ^ 2 * Real.exp (2 * b * L))
+                Filter.atTop (nhds (16 * Real.pi ^ 2 * √(Real.pi ^ 2 + s ^ 2))) ∧
+              (∀ᶠ (b : ℝ) in Filter.atTop,
+                  have v := ABCFormal.OffsetResult.parameters s L b (k b);
+                  Filter.Tendsto
+                    (fun j => (k b ^ 2 - j ^ 2) * ABCFormal.OffsetResidue.projectedGreen (↑s) (↑L) v.1 j)
+                    (nhdsWithin (k b) {k b}ᶜ) (nhds (ABCFormal.OffsetResidue.groundPole (↑s) (↑L) v))) ∧
+                (∀ᶠ (b : ℝ) in Filter.atTop,
+                    Filter.Tendsto
+                      (fun j =>
+                        (k b ^ 2 - j ^ 2) *
+                          ABCFormal.CapWave.capJump s b L (ABCFormal.CapWave.capA s b)
+                            (ABCFormal.CapWave.capK s b) j)
+                      (nhdsWithin (k b) {k b}ᶜ) (nhds (ABCFormal.CapWave.cappedResidue s L b (k b)))) ∧
+                  Filter.Tendsto (fun b => ABCFormal.OffsetResult.poleModulus s L b (k b)) Filter.atTop
+                      (nhds 1) ∧
+                    Filter.Tendsto (fun b => ABCFormal.PaperOffset.capAmplitude s L b (k b)) Filter.atTop
+                        (nhds 1) ∧
+                      (∀ᶠ (b : ℝ) in Filter.atTop,
+                          0 < Twilight.outgoingEnergyWidth (k b) ∧
+                            (∀ (x : ℝ),
+                                ABCFormal.OffsetResult.crossing
+                                    (ABCFormal.OffsetResult.poleModulus s L b (k b))
+                                    (ABCFormal.OffsetResult.tailModulus s b L)
+                                    (Twilight.outgoingEnergyWidth (k b)) x ↔
+                                  x = ABCFormal.OffsetResult.lifetimeCount s L b (k b)) ∧
+                              ∀ (x : ℝ),
+                                ABCFormal.OffsetResult.crossing
+                                    (ABCFormal.PaperOffset.capAmplitude s L b (k b))
+                                    (ABCFormal.PaperOffset.capTail s L b) (Twilight.outgoingEnergyWidth (k b))
+                                    x ↔
+                                  x = ABCFormal.PaperOffset.capCount s L b (k b)) ∧
+                        Filter.Tendsto (fun b => ABCFormal.OffsetResult.lifetimeCount s L b (k b) / (b * L))
+                            Filter.atTop (nhds 10) ∧
+                          Filter.Tendsto (fun b => ABCFormal.PaperOffset.capCount s L b (k b) / (b * L))
+                              Filter.atTop (nhds 10) ∧
+                            Filter.Tendsto
+                                (fun b =>
+                                  ABCFormal.OffsetResult.lifetimeCount s L b (k b) /
+                                    (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+                                Filter.atTop (nhds 10) ∧
+                              Filter.Tendsto
+                                (fun b =>
+                                  ABCFormal.PaperOffset.capCount s L b (k b) /
+                                    (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+                                Filter.atTop (nhds 10)
+
+ABCFormal.PaperOffset.CapSolve.capped_physical_pole_crossing
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              Filter.Tendsto
+                (fun t =>
+                  (k b ^ 2 - t ^ 2) *
+                    ABCFormal.PaperOffset.CapSolve.scalar s b L (ABCFormal.CapWave.capA s b)
+                      (ABCFormal.CapWave.capK s b) (ABCFormal.OffsetBranch.exterior (↑s) t))
+                (nhdsWithin (k b) {k b}ᶜ) (nhds (ABCFormal.CapWave.cappedResidue s L b (k b)))) ∧
+            Filter.Tendsto (fun b => ‖ABCFormal.CapWave.cappedResidue s L b (k b)‖) Filter.atTop (nhds 1) ∧
+              Filter.Tendsto (fun b => ABCFormal.PaperOffset.capCount s L b (k b) / (b * L)) Filter.atTop
+                  (nhds 10) ∧
+                Filter.Tendsto
+                  (fun b =>
+                    ABCFormal.PaperOffset.capCount s L b (k b) / (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+                  Filter.atTop (nhds 10)
+
+ABCFormal.PaperOffset.boxed_physical_pole_crossing
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              Filter.Tendsto
+                (fun j =>
+                  (k b ^ 2 - j ^ 2) *
+                    ABCFormal.PaperOffset.boxedScalar s b L (ABCFormal.OffsetBranch.exterior (↑s) j))
+                (nhdsWithin (k b) {k b}ᶜ)
+                (nhds
+                  (ABCFormal.OffsetResidue.groundPole (↑s) (↑L)
+                    (ABCFormal.OffsetResult.parameters s L b (k b))))) ∧
+            Filter.Tendsto (fun b => ABCFormal.OffsetResult.poleModulus s L b (k b)) Filter.atTop (nhds 1) ∧
+              Filter.Tendsto (fun b => ABCFormal.OffsetResult.lifetimeCount s L b (k b) / (b * L))
+                  Filter.atTop (nhds 10) ∧
+                Filter.Tendsto
+                  (fun b =>
+                    ABCFormal.OffsetResult.lifetimeCount s L b (k b) / (√(b ^ 2 - (k b ^ 2).re - s ^ 2) * L))
+                  Filter.atTop (nhds 10)
+
+ABCFormal.PaperOffset.CapSolve.physical_scalar
+∀ {s b L a h : ℝ} (hL : 0 < L) (hh : 0 < h),
+  b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+    a * Real.cos a = -h * Real.sin a →
+      ∀ {p : ℂ},
+        0 < p.im →
+          ∀ (hz : (p ^ 2).im ≠ 0),
+            ABCFormal.Square.V s b L (p ^ 2) - Complex.I * p * ABCFormal.Square.U s b L (p ^ 2) ≠ 0 →
+              have f := ABCFormal.PaperOffset.CapSolve.vector L a h ⋯ hh;
+              inner ℂ f
+                  ((ABCFormal.MovingEvolution.halfLineResolvent (ABCFormal.PaperOffset.CapSolve.family s b L)
+                      0 (p ^ 2) hz)
+                    f) =
+                ABCFormal.PaperOffset.CapSolve.scalar s b L a h p
+
+ABCFormal.PaperOffset.CapSolve.scalar_jump
+∀ {s b L a h : ℝ},
+  0 < h →
+    b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+      a * Real.cos a = -h * Real.sin a →
+        ∀ {p : ℂ},
+          ABCFormal.PaperOffset.CapSolve.E s a - p ^ 2 ≠ 0 →
+            ↑h - Complex.I * p ≠ 0 →
+              ↑h + Complex.I * p ≠ 0 →
+                ABCFormal.Square.delta s b L (p ^ 2) ≠ 0 →
+                  ABCFormal.PaperOffset.CapSolve.scalar s b L a h p -
+                      ABCFormal.PaperOffset.CapSolve.scalar s b L a h (-p) =
+                    2 * ↑Real.pi * Complex.I * p * ABCFormal.CapWave.capSurvivalFactor s b L a h (p ^ 2)
+
+ABCFormal.PaperOffset.CapSolve.scalar_regularized
+∀ {s b L a h : ℝ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        0 < a →
+          0 < h →
+            b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+              a * Real.cos a = -h * Real.sin a →
+                ∀ (t : ℝ),
+                  ∃ M,
+                    AnalyticAt ℂ M ↑t ∧
+                      ∀ᶠ (p : ℂ) in nhds ↑t,
+                        ABCFormal.PaperOffset.CapSolve.E s a - p ^ 2 ≠ 0 →
+                          M p = ABCFormal.PaperOffset.CapSolve.scalar s b L a h p
+
+ABCFormal.OffsetBranch.exists_physical_offset_ground
+∀ (s L : ℝ),
+  0 < L →
+    ∃ k p,
+      Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+        Filter.Tendsto p Filter.atTop (nhds ↑√(Real.pi ^ 2 + s ^ 2)) ∧
+          (∀ (b : ℝ), p b ^ 2 = k b ^ 2 + ↑s ^ 2) ∧
+            (∀ (b : ℝ), p b = ABCFormal.OffsetBranch.exterior (↑s) (k b)) ∧
+              (∀ᶠ (b : ℝ) in Filter.atTop,
+                  ABCFormal.OffsetBranch.scaledOffset ↑s ↑L
+                      ((1 / ↑√(b ^ 2 - s ^ 2), Complex.exp (-2 * ↑L * ↑√(b ^ 2 - s ^ 2))), k b) =
+                    0) ∧
+                ∀ᶠ (b : ℝ) in Filter.atTop,
+                  Twilight.originValue (k b)
+                      (Twilight.interfaceValue (p b) (Twilight.rightBarrierRoot b (p b)) ↑L)
+                      (Twilight.interfaceSlope (p b) (Twilight.rightBarrierRoot b (p b)) ↑L) =
+                    0
+
+ABCFormal.OffsetPole.first_width_rescaled
+∀ {s L P : ℝ} {k p : ℝ → ℂ},
+  0 < L →
+    Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) →
+      Filter.Tendsto p Filter.atTop (nhds ↑P) →
+        (∀ᶠ (b : ℝ) in Filter.atTop, p b ^ 2 = k b ^ 2 + ↑s ^ 2) →
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              ABCFormal.OffsetPole.denominator (k b) (p b) (Twilight.rightBarrierRoot b (p b)) ↑L = 0) →
+            Filter.Tendsto (fun b => Twilight.outgoingEnergyWidth (k b) * b ^ 2 * Real.exp (2 * b * L))
+              Filter.atTop (nhds (16 * Real.pi ^ 2 * P))
+
+ABCFormal.OffsetResidue.signedResidue_limit
+∀ {s L a : ℂ},
+  a ^ 2 + s ^ 2 ∈ Complex.slitPlane →
+    Complex.cos a ≠ 0 →
+      Filter.Tendsto (ABCFormal.OffsetResidue.signedResidue s L) (nhds (Twilight.modeReference a)) (nhds 2)
+
+ABCFormal.CapWave.outsideOverlap_bound
+∀ {σ r k p : ℂ} {L a Kc : ℝ},
+  0 ≤ L →
+    0 ≤ Kc →
+      0 ≤ (r / σ).re →
+        1 ≤ Kc + p.im →
+          ‖ABCFormal.CapWave.outsideOverlap σ r k p L a Kc‖ ≤
+            ‖σ * r * k‖ * (2 * (1 + ‖p / (r / σ)‖)) * (L + 1)
+
+ABCFormal.PaperOffset.CapSolve.outgoing_scalar_residue
+∀ {s b L a h : ℝ} {k r : ℂ},
+  0 ≤ s →
+    0 < b →
+      0 < L →
+        0 < h →
+          b ^ 2 - h ^ 2 = a ^ 2 + s ^ 2 →
+            a * Real.cos a = -h * Real.sin a →
+              0 < (ABCFormal.OffsetBranch.exterior (↑s) k).re →
+                (k ^ 2).im < 0 →
+                  Filter.Tendsto (fun t => (k ^ 2 - t ^ 2) * ABCFormal.CapWave.capJump s b L a h t)
+                      (nhdsWithin k {k}ᶜ) (nhds r) →
+                    Filter.Tendsto
+                      (fun t =>
+                        (k ^ 2 - t ^ 2) *
+                          ABCFormal.PaperOffset.CapSolve.scalar s b L a h
+                            (ABCFormal.OffsetBranch.exterior (↑s) t))
+                      (nhdsWithin k {k}ᶜ) (nhds r)
+
+ABCFormal.CapWave.physical_capped_scalar_twilight
+∀ {s L : ℝ},
+  0 ≤ s →
+    0 < L →
+      ∃ k,
+        Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+          (∀ᶠ (b : ℝ) in Filter.atTop,
+              Filter.Tendsto
+                (fun t =>
+                  (k b ^ 2 - t ^ 2) *
+                    ABCFormal.CapWave.capJump s b L (ABCFormal.CapWave.capA s b) (ABCFormal.CapWave.capK s b)
+                      t)
+                (nhdsWithin (k b) {k b}ᶜ) (nhds (ABCFormal.CapWave.cappedResidue s L b (k b)))) ∧
+            Filter.Tendsto (fun b => ABCFormal.CapWave.cappedResidue s L b (k b)) Filter.atTop (nhds 1) ∧
+              Filter.Tendsto
+                (fun b =>
+                  ABCFormal.Action.lateRoot
+                      (ABCFormal.Action.balanceData ‖ABCFormal.CapWave.cappedResidue s L b (k b)‖
+                        ‖ABCFormal.fourierLead
+                            (ABCFormal.CapWave.capSurvivalFactor s b L (ABCFormal.CapWave.capA s b)
+                              (ABCFormal.CapWave.capK s b) 0)‖
+                        (Twilight.outgoingEnergyWidth (k b))) /
+                    (b * L))
+                Filter.atTop (nhds 10)
+
+ABCFormal.PaperOffset.boxedScalar_resolvent
+∀ {s b L : ℝ},
+  0 < L →
+    ∀ {p : ℂ},
+      0 < p.im →
+        ∀ (hz : (p ^ 2).im ≠ 0),
+          inner ℂ ABCFormal.PaperOffset.boxVec
+              ((ABCFormal.MovingEvolution.halfLineResolvent (ABCFormal.PaperOffset.offsetFamily s b L) 0
+                  (p ^ 2) hz)
+                ABCFormal.PaperOffset.boxVec) =
+            ABCFormal.PaperOffset.boxedScalar s b L p
+
+ABCFormal.PaperOffset.boxedScalar_meromorphic
+∀ (s b L : ℝ) (p : ℂ), MeromorphicAt (ABCFormal.PaperOffset.boxedScalar s b L) p
+
+## 7.5  rem:fixed-width  remark
+
+ABCFormal.Square.matched_local_cut_limit
+∀ {s β L : ℝ},
+  0 ≤ s →
+    0 < β →
+      0 < L →
+        ∃ d,
+          0 < d ∧
+            ∀ (x y : ℝ),
+              0 < x →
+                0 < y →
+                  have F := fun v => ABCFormal.Square.densityFactor s β L x y (ABCFormal.Square.ray v);
+                  have c := (√Real.pi / 2) • F 0;
+                  c ≠ 0 ∧
+                    Filter.Tendsto (fun t => t ^ (3 / 2) • ABCFormal.finiteThreshold F d t) Filter.atTop
+                      (nhds c)
+
+ABCFormal.OffsetPoint.point_envelope_ten
+∀ {s L x y : ℝ},
+  0 ≤ s →
+    0 < L →
+      0 < x →
+        x < 1 →
+          0 < y →
+            y < 1 →
+              ∃ k,
+                Filter.Tendsto k Filter.atTop (nhds ↑Real.pi) ∧
+                  (∀ᶠ (b : ℝ) in Filter.atTop,
+                      Filter.Tendsto
+                        (fun w =>
+                          (k b ^ 2 - w ^ 2) *
+                            ABCFormal.OffsetResidue.matchedGreen (↑s) (↑L)
+                              (ABCFormal.OffsetResult.parameters s L b (k b)).1 (↑x) (↑y) w)
+                        (nhdsWithin (k b) {k b}ᶜ)
+                        (nhds
+                          (ABCFormal.OffsetResidue.signedResidue (↑s) (↑L)
+                                (ABCFormal.OffsetResult.parameters s L b (k b)) *
+                              Complex.sin (k b * ↑x) *
+                            Complex.sin (k b * ↑y)))) ∧
+                    Filter.Tendsto
+                      (fun b =>
+                        ABCFormal.Action.lateRoot
+                            (ABCFormal.Action.balanceData (ABCFormal.OffsetPoint.pointPole s L x y b (k b))
+                              (ABCFormal.OffsetPoint.pointTail s b L x y)
+                              (Twilight.outgoingEnergyWidth (k b))) /
+                          (b * L))
+                      Filter.atTop (nhds 10)
+
+ABCFormal.Square.width_envelope_of_pole_data
+∀ {s β κ N A : ℝ} {a γ : ℝ → ℝ},
+  0 ≤ s →
+    0 < β →
+      0 < κ →
+        0 < N →
+          0 < A →
+            Filter.Tendsto a Filter.atTop (nhds A) →
+              Filter.Tendsto (fun L => Real.log (1 / γ L) / L) Filter.atTop (nhds (2 * κ)) →
+                Filter.Tendsto
+                  (fun L =>
+                    ABCFormal.Action.lateRoot
+                        (ABCFormal.Action.balanceData (a L) (ABCFormal.Square.tail s β L N) (γ L)) /
+                      (L * κ))
+                  Filter.atTop (nhds (6 + 4 * β / κ))
+
+ABCFormal.Square.wide_slope_limit
+∀ {β : ℝ} (s : ℝ),
+  0 < β →
+    Filter.Tendsto (fun L => 2 * ABCFormal.Square.slope s β L / Real.exp (β * L)) Filter.atTop
+      (nhds (β * ABCFormal.Square.h s 1 + Real.cosh s))
+
+## 8.1  lem:c-series  lemma
+
+ABCFormal.PoschlSeries.gauss_uniform_moments
+∀ {g δ r : ℝ},
+  0 ≤ g →
+    0 < δ →
+      0 ≤ r →
+        r < 1 →
+          ∀ (j : ℕ),
+            ∃ U,
+              Summable U ∧
+                ∀ (p w : ℂ), δ ≤ 1 + p.im → ‖w‖ ≤ r → ∀ (n : ℕ), ‖ABCFormal.PoschlSeries.term j g p w n‖ ≤ U n
+
+ABCFormal.PoschlSeries.rightJost_analytic_halfPlane
+∀ {g : ℝ},
+  0 ≤ g → ∀ (B x : ℝ) {p : ℂ}, -1 < p.im → AnalyticAt ℂ (fun k => ABCFormal.PoschlSeries.rightJost g B k x) p
+
+ABCFormal.PoschlSeries.gauss_schrodinger_halfPlane
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B x : ℝ) {p : ℂ},
+      -1 < p.im →
+        HasDerivAt (ABCFormal.PoschlSeries.rightJost g B p) (ABCFormal.PoschlSeries.rightJostSlope g B p x)
+            x ∧
+          HasDerivAt (ABCFormal.PoschlSeries.rightJostSlope g B p)
+            ((↑(ABCFormal.PoschlSeries.scatteringPotential g B x) - p ^ 2) *
+              ABCFormal.PoschlSeries.rightJost g B p x)
+            x
+
+ABCFormal.PoschlSeries.gauss_outgoing_halfPlane
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ) {p : ℂ},
+      -1 < p.im →
+        Filter.Tendsto (fun x => ABCFormal.PoschlSeries.rightJost g B p x / Complex.exp (Complex.I * p * ↑x))
+          Filter.atTop (nhds 1)
+
+ABCFormal.PoschlSeries.profile_zero_ge_one
+∀ {g w : ℝ}, 0 ≤ g → 0 ≤ w → w < 1 → 1 ≤ (ABCFormal.PoschlSeries.profile g 0 ↑w).re
+
+## 8.2  prop:c-local  proposition
+
+ABCFormal.PoschlSeries.canonical_green_jump
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B x y : ℝ) {p : ℂ},
+      |p.im| < 1 / 2 →
+        p ≠ 0 →
+          ABCFormal.PoschlSeries.rightJost g B p 0 ≠ 0 →
+            ABCFormal.PoschlSeries.rightJost g B (-p) 0 ≠ 0 →
+              ABCFormal.PoschlSeries.canonicalGreen g B p x y -
+                  ABCFormal.PoschlSeries.canonicalGreen g B (-p) x y =
+                2 * Complex.I * p *
+                    ((ABCFormal.PoschlSeries.jostTransfer g B).s (p ^ 2) x *
+                      (ABCFormal.PoschlSeries.jostTransfer g B).s (p ^ 2) y) /
+                  (ABCFormal.PoschlSeries.rightJost g B p 0 * ABCFormal.PoschlSeries.rightJost g B (-p) 0)
+
+ABCFormal.PoschlSeries.matched_local_cut_limit
+∀ {g x y : ℝ},
+  0 < g →
+    ∀ (B : ℝ),
+      0 < x →
+        0 < y →
+          ∃ δ,
+            0 < δ ∧
+              have c := (√Real.pi / 2) • ABCFormal.PoschlSeries.cutMultiplier g B x y 0;
+              c ≠ 0 ∧
+                Filter.Tendsto
+                  (fun t =>
+                    t ^ (3 / 2) •
+                      ABCFormal.finiteThreshold (ABCFormal.PoschlSeries.cutMultiplier g B x y) δ t)
+                  Filter.atTop (nhds c)
+
+ABCFormal.PoschlSeries.kernel_window_endpoint
+∀ {g x y : ℝ},
+  0 < g →
+    ∀ (B : ℝ),
+      0 < x →
+        0 < y →
+          have D := fun p => ABCFormal.PoschlSeries.densityFactor g B x y p / ↑Real.pi;
+          ABCFormal.fourierLead (D 0) ≠ 0 ∧
+            ∃ ε,
+              0 < ε ∧
+                ∀ (L : ℝ),
+                  0 < L →
+                    L ≤ ε →
+                      Filter.Tendsto
+                        (fun t => t ^ (3 / 2) • ABCFormal.windowFourier (D ∘ ABCFormal.rootEnergy) L t)
+                        Filter.atTop (nhds (ABCFormal.fourierLead (D 0)))
+
+## 8.3  lem:c-wall  lemma
+
+ABCFormal.PoschlSeries.crestValue_gamma
+∀ {P : ℝ → ℂ} {p : ℂ},
+  ‖p‖ < 1 / 2 →
+    Filter.Tendsto P Filter.atTop (nhds p) →
+      Filter.Tendsto (fun q => ABCFormal.PoschlSeries.crestValueScaled q (P q)) Filter.atTop
+        (nhds (Complex.Gamma (1 - Complex.I * p)))
+
+ABCFormal.PoschlSeries.crestSlope_gamma
+∀ {P : ℝ → ℂ} {p : ℂ},
+  ‖p‖ < 1 / 2 →
+    Filter.Tendsto P Filter.atTop (nhds p) →
+      Filter.Tendsto (fun q => ABCFormal.PoschlSeries.crestSlopeScaled q (P q)) Filter.atTop
+        (nhds (-Complex.Gamma (1 - Complex.I * p)))
+
+ABCFormal.PoschlSeries.physical_wall_local_limit
+∀ {c : ℝ},
+  0 < c →
+    TendstoLocallyUniformlyOn (ABCFormal.PoschlSeries.finiteWall c) (ABCFormal.PoschlSeries.secularLimit c)
+      Filter.atTop (Metric.ball 0 (1 / 2))
+
+ABCFormal.PoschlSeries.gammaWall_local_limit
+∀ {c : ℝ},
+  0 < c →
+    TendstoLocallyUniformlyOn (ABCFormal.PoschlSeries.gammaWall c) (ABCFormal.PoschlSeries.secularLimit c)
+      Filter.atTop (Metric.ball 0 (1 / 2))
+
+ABCFormal.PoschlSeries.gammaWall_zero
+∀ {q c : ℝ} {k : ℂ},
+  k ≠ 0 →
+    (ABCFormal.PoschlSeries.gammaWall c q k = 0 ↔
+      ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) k 0 = 0)
+
+ABCFormal.PoschlSeries.gammaWall_analytic
+∀ (q c : ℝ) {k : ℂ}, ‖k‖ < 1 / 2 → AnalyticAt ℂ (ABCFormal.PoschlSeries.gammaWall c q) k
+
+ABCFormal.PoschlSeries.crest_wronskian_exact
+∀ {q : ℝ},
+  1 / 2 < q →
+    ABCFormal.PoschlSeries.wronskian (q ^ 2) 0 0 =
+      ↑(2 * (Real.cosh (Real.pi * ABCFormal.PoschlSeries.muParameter q) / Real.pi))
+
+ABCFormal.PoschlSeries.finiteWall_factor
+∀ {q c : ℝ},
+  0 < q →
+    ∀ {p : ℂ},
+      ‖p‖ ≤ 1 / 2 →
+        ABCFormal.PoschlSeries.crestValueScaled q p ≠ 0 →
+          ABCFormal.PoschlSeries.crestSlopeScaled q p ≠ 0 →
+            ABCFormal.PoschlSeries.finiteWall c q p =
+              -2 * ABCFormal.PoschlSeries.crestValueScaled q p * ABCFormal.PoschlSeries.crestSlopeScaled q p *
+                ABCFormal.PoschlSeries.reducedWall (q ^ 2) (Real.log (c * q)) p
+
+ABCFormal.PoschlSeries.threshold_coeff_limit
+∀ {q : ℝ},
+  1 / 2 < q →
+    Filter.Tendsto (fun n => ↑n * ABCFormal.PoschlSeries.realCoeff (q ^ 2) n) Filter.atTop
+      (nhds (Real.cosh (Real.pi * √(q ^ 2 - 1 / 4)) / Real.pi))
+
+ABCFormal.PoschlSeries.abel_mean_limit
+∀ {b : ℕ → ℝ} {A : ℝ},
+  Filter.Tendsto b Filter.atTop (nhds A) →
+    Filter.Tendsto (fun w => (1 - w) * ∑' (n : ℕ), b n * w ^ n) (nhdsWithin 1 (Set.Iio 1)) (nhds A)
+
+## 8.4  lem:c-mode  lemma
+
+ABCFormal.PoschlSeries.exists_first_limiting_mode
+∃ P,
+  Filter.Tendsto (fun c => P c * Real.log c) Filter.atTop (nhds Real.pi) ∧
+    ∀ᶠ (c : ℝ) in Filter.atTop,
+      0 < P c ∧
+        P c < 1 / 2 ∧
+          P c < 3 * Real.pi / (2 * Real.log c) ∧
+            ABCFormal.PoschlSeries.limitingWall c ↑(P c) = 0 ∧
+              deriv (ABCFormal.PoschlSeries.limitingWall c) ↑(P c) ≠ 0 ∧
+                deriv (ABCFormal.PoschlSeries.limitingWall c) 0 ≠ 0 ∧
+                  ∀ (t : ℝ),
+                    0 < t →
+                      t ≤ 3 * Real.pi / (2 * Real.log c) →
+                        ABCFormal.PoschlSeries.limitingWall c ↑t = 0 → t = P c
+
+## 8.5  lem:c-prep  lemma
+
+ABCFormal.PoschlSeries.exists_capped_preparation
+∀ {c : ℝ},
+  0 < c →
+    ∃ eig ψ dψ,
+      ∀ᶠ (q : ℝ) in Filter.atTop,
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) (eig q)
+            (ABCFormal.CapShooting.energyUpper c) (ψ q) (dψ q) ∧
+          (∫ (x : ℝ) in Set.Ioi 0, dψ q x ^ 2) +
+              ∫ (x : ℝ) in Set.Ioi 0,
+                ABCFormal.PoschlTeller.cappedPotential q (Real.log (c * q)) x * ψ q x ^ 2 =
+            eig q
+
+ABCFormal.PoschlTeller.capped_energy_lower
+∀ {q c E e : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    0 < q →
+      0 ≤ Real.log (c * q) →
+        ABCFormal.PoschlTeller.PreparedEnergy ψ dψ
+            (ABCFormal.PoschlTeller.cappedPotential q (Real.log (c * q))) E →
+          (∫ (x : ℝ) in Set.Ioi 0, dψ x ^ 2) +
+                ∫ (x : ℝ) in Set.Ioi 0,
+                  ABCFormal.PoschlTeller.cappedPotential q (Real.log (c * q)) x * ψ x ^ 2 =
+              e →
+            (1 / c) ^ 2 ≤ e
+
+ABCFormal.PoschlSeries.capped_allowed_edge_bounds
+∀ {q c eig E : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    max 4 (E + 4) ≤ q →
+      ABCFormal.PoschlTeller.preparationRadius c E ≤ Real.log (c * q) →
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+          1 / (1 + E) ≤ ABCFormal.PoschlSeries.allowedEdge q (Real.log (c * q)) eig ∧
+            ABCFormal.PoschlSeries.allowedEdge q (Real.log (c * q)) eig ≤
+              ABCFormal.PoschlTeller.preparationRadius c E
+
+ABCFormal.PoschlSeries.exists_capped_ground_realization
+∀ {c : ℝ},
+  0 < c →
+    ∃ eig u v,
+      ∀ᶠ (q : ℝ) in Filter.atTop,
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) (eig q)
+            (ABCFormal.CapShooting.energyUpper c) (u q) (v q) ∧
+          ABCFormal.PoschlSeries.CappedGroundRealization q (Real.log (c * q)) (eig q) (u q) (v q)
+
+ABCFormal.PoschlTeller.capped_mass_tail
+∀ {q c T E : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    0 < q →
+      0 ≤ T →
+        T ≤ Real.log (c * q) →
+          ABCFormal.PoschlTeller.PreparedEnergy ψ dψ
+              (ABCFormal.PoschlTeller.cappedPotential q (Real.log (c * q))) E →
+            (Real.exp T / c) ^ 2 * ∫ (x : ℝ) in Set.Ioi T, ψ x ^ 2 ≤
+              ∫ (x : ℝ) in Set.Ioi 0, ABCFormal.PoschlTeller.cappedPotential q (Real.log (c * q)) x * ψ x ^ 2
+
+ABCFormal.PaperCriteriaForm.crest_ground_spectrum_min
+∀ {q B eig : ℝ} {u v : ℝ → ℝ},
+  ABCFormal.PoschlSeries.CappedGroundRealization q B eig u v →
+    ↑eig ∈ ABCFormal.OperatorResolvent.opSpectrum (ABCFormal.PoschlSeries.crestHamiltonian q B) ∧
+      ∀ z ∈ ABCFormal.OperatorResolvent.opSpectrum (ABCFormal.PoschlSeries.crestHamiltonian q B),
+        z.im = 0 ∧ eig ≤ z.re
+
+ABCFormal.PaperCriteriaForm.exists_crest_ground_spectrum_min
+∀ {c : ℝ},
+  0 < c →
+    ∃ eig u v,
+      ∀ᶠ (q : ℝ) in Filter.atTop,
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) (eig q)
+            (ABCFormal.CapShooting.energyUpper c) (u q) (v q) ∧
+          ABCFormal.PoschlSeries.CappedGroundRealization q (Real.log (c * q)) (eig q) (u q) (v q) ∧
+            ↑(eig q) ∈
+                ABCFormal.OperatorResolvent.opSpectrum
+                  (ABCFormal.PoschlSeries.crestHamiltonian q (Real.log (c * q))) ∧
+              ∀
+                z ∈
+                  ABCFormal.OperatorResolvent.opSpectrum
+                    (ABCFormal.PoschlSeries.crestHamiltonian q (Real.log (c * q))),
+                z.im = 0 ∧ eig q ≤ z.re
+
+ABCFormal.CapShooting.uniform_wall_positive
+∀ {V : ℝ → ℝ} (hV : Continuous V) (Ehi : ℝ),
+  ∃ δ, 0 < δ ∧ ∀ E ∈ Set.Icc 0 Ehi, ∀ x ∈ Set.Ioc 0 δ, 0 < (ABCFormal.Compact.canonicalTransfer hV).shoot E x
+
+## 8.6  lem:c-width  lemma
+
+ABCFormal.PoschlSeries.physical_lowest_near_real_width
+∃ P₀,
+  Filter.Tendsto (fun c => P₀ c * Real.log c) Filter.atTop (nhds Real.pi) ∧
+    ∀ᶠ (c : ℝ) in Filter.atTop,
+      0 < P₀ c ∧
+        P₀ c < 1 / 2 ∧
+          (∀ (t : ℝ),
+              0 ≤ t →
+                t < P₀ c →
+                  ∃ δ,
+                    0 < δ ∧
+                      ∀ᶠ (q : ℝ) in Filter.atTop,
+                        ∀ z ∈ Metric.ball (↑t) δ,
+                          ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) z 0 ≠ 0) ∧
+            ∃ r,
+              0 < r ∧
+                ∃ P,
+                  Filter.Tendsto P Filter.atTop (nhds ↑(P₀ c)) ∧
+                    (∀ᶠ (q : ℝ) in Filter.atTop,
+                        P q ∈ Metric.closedBall (↑(P₀ c)) r ∧
+                          (P q).re > 0 ∧
+                            (P q).im < 0 ∧
+                              ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) (P q) 0 = 0 ∧
+                                deriv
+                                      (fun z =>
+                                        ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) z 0)
+                                      (P q) ≠
+                                    0 ∧
+                                  ∀ w ∈ Metric.closedBall (↑(P₀ c)) r,
+                                    ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) w 0 = 0 →
+                                      w = P q) ∧
+                      Filter.Tendsto (fun q => Real.log (1 / (-2 * (P q ^ 2).im)) / (Real.pi * q))
+                        Filter.atTop (nhds 2)
+
+ABCFormal.PoschlSeries.width_relative_mass
+∀ {p : ℝ → ℂ} {p₀ : ℝ},
+  Filter.Tendsto p Filter.atTop (nhds ↑p₀) →
+    ‖↑p₀‖ < 1 / 2 →
+      ∀ (B : ℝ → ℝ),
+        (∀ᶠ (q : ℝ) in Filter.atTop, ABCFormal.PoschlSeries.rightJost (q ^ 2) (B q) (p q) 0 = 0) →
+          Filter.Tendsto (fun q => -2 * (p q ^ 2).im * ABCFormal.PoschlSeries.relativePoleMass q (B q) (p q))
+            Filter.atTop (nhds (2 * p₀))
+
+ABCFormal.PoschlSeries.cavity_mass_action
+∀ {p : ℝ → ℂ} {p₀ c : ℝ},
+  0 < c →
+    0 ≤ p₀ →
+      p₀ < 1 / 2 →
+        Filter.Tendsto p Filter.atTop (nhds ↑p₀) →
+          Filter.Tendsto (fun q => Real.log (ABCFormal.PoschlSeries.rawMass q c (p q)) / (Real.pi * q))
+            Filter.atTop (nhds 2)
+
+ABCFormal.PoschlSeries.exterior_normSq_action
+∀ {p : ℝ → ℂ} {p₀ : ℂ},
+  Filter.Tendsto p Filter.atTop (nhds p₀) →
+    ‖p₀‖ < 1 / 2 →
+      ∀ {c : ℝ},
+        0 < c →
+          Filter.Tendsto
+            (fun q =>
+              Real.log
+                  (Complex.normSq
+                    (ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) (p q)
+                      (ABCFormal.PoschlSeries.outerRadius q (Real.log (c * q))))) /
+                (Real.pi * q))
+            Filter.atTop (nhds 0)
+
+ABCFormal.PoschlSeries.rawMass_bound
+∀ {q c : ℝ},
+  1 ≤ q →
+    0 < c →
+      1 ≤ c * q →
+        ∀ {p : ℂ},
+          ‖p‖ ≤ 1 / 2 →
+            ABCFormal.PoschlSeries.rawMass q c p ≤
+              c * (3 * c * (1 + c ^ 2)) ^ 2 * q ^ 17 * Real.exp (2 * Real.pi * q)
+
+ABCFormal.PoschlLaunch.launch_bounds
+∀ {p : ℝ},
+  0 ≤ p →
+    p ≤ 1 / 2 →
+      ∀ {P : ℝ → ℂ},
+        Filter.Tendsto P Filter.atTop (nhds ↑p) →
+          ∀ (B : ℝ → ℝ),
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              have x := ABCFormal.PoschlLaunch.launchPoint (B q) q;
+              have f := ABCFormal.PoschlSeries.rightJost (q ^ 2) (B q) (P q) x;
+              have v := ABCFormal.PoschlSeries.rightJostSlope (q ^ 2) (B q) (P q) x;
+              1 / 2 ≤ ‖f / Complex.exp (Complex.I * P q * ↑x)‖ ∧ 0 < (-v / f).re
+
+## 8.7  prop:c-weights  proposition
+
+ABCFormal.PoschlSeries.pair_full_endpoint
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ) {A D : ℂ → ℂ},
+      (∀ (p : ℂ), |p.im| < 1 / 2 → AnalyticAt ℂ A p) →
+        AnalyticAt ℂ D 0 →
+          (∀ᶠ (p : ℂ) in nhds 0, ABCFormal.PoschlSeries.jostPairDensity g B A p = p * D p) →
+            ∀ {T C : ℝ},
+              0 ≤ C →
+                (∀ (p : ℂ), |p.im| ≤ 1 / 4 → T ≤ |p.re| → |p.re| * ‖A p‖ ≤ C) →
+                  Filter.Tendsto
+                    (fun t =>
+                      t ^ (3 / 2) •
+                        ABCFormal.fullFourier
+                          (fun z => ABCFormal.PoschlSeries.jostPairDensity g B A (ABCFormal.rootEnergy z)) t)
+                    Filter.atTop (nhds (ABCFormal.fourierLead (D 0)))
+
+ABCFormal.PoschlSeries.capped_detector_fourier_endpoint
+∀ {q c eig E R : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    max 6 (E + 6) ≤ q →
+      ABCFormal.PoschlTeller.preparationRadius c E ≤ Real.log (c * q) →
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+          0 < R →
+            have B := Real.log (c * q);
+            0 < ABCFormal.PoschlSeries.cappedCutNorm q B R ψ ∧
+              ∃ ε,
+                0 < ε ∧
+                  ∀ (L : ℝ),
+                    0 < L →
+                      L ≤ ε →
+                        Filter.Tendsto
+                          (fun t =>
+                            t ^ (3 / 2) *
+                              √(∫ (x : ℝ) in 0..R,
+                                  ‖ABCFormal.windowFourier
+                                        (ABCFormal.PoschlSeries.fullSourceDensity (q ^ 2) B ψ x ∘
+                                          ABCFormal.rootEnergy)
+                                        L t‖ ^
+                                    2))
+                          Filter.atTop (nhds (ABCFormal.PoschlSeries.cappedCutNorm q B R ψ))
+
+ABCFormal.PoschlSeries.capped_resolvent_residue
+∀ {q c E eig : ℝ} {ψ dψ : ℝ → ℝ},
+  max 6 (E + 6) ≤ q →
+    0 ≤ Real.log (c * q) →
+      ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+        ∀ {p : ℂ},
+          ‖p‖ < 1 / 2 →
+            p ≠ 0 →
+              ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) p 0 = 0 →
+                deriv (ABCFormal.PoschlSeries.wallValue q c) p ≠ 0 →
+                  Filter.Tendsto
+                    (fun k =>
+                      (p ^ 2 - k ^ 2) * ABCFormal.PoschlSeries.survivalResolvent q (Real.log (c * q)) k ψ)
+                    (nhdsWithin p {p}ᶜ) (nhds (ABCFormal.PoschlSeries.survivalPole q c p ψ))
+
+ABCFormal.PoschlSeries.full_survival_unitary
+∀ {q c eig A : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    max 6 (A + 6) ≤ q →
+      ABCFormal.PoschlTeller.preparationRadius c A ≤ Real.log (c * q) →
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig A ψ dψ →
+          have B := Real.log (c * q);
+          have D :=
+            ABCFormal.MovingEvolution.DirichletFamily.fixed
+              (ABCFormal.PoschlSeries.scatteringPotential (q ^ 2) B) ⋯;
+          ∃ F,
+            (↑↑F =ᵐ[Twilight.halfLineMeasure] fun x => ↑(ψ x)) ∧
+              ‖F‖ = 1 ∧
+                (∀ (t : ℝ),
+                    inner ℂ F ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution D 0 t) F) =
+                      ∫ (E : ℝ) in Set.Ioi 0,
+                        Complex.exp (-Complex.I * ↑E * ↑t) *
+                          ABCFormal.PoschlSeries.greenProjection (q ^ 2) B ψ ↑√E) ∧
+                  Filter.Tendsto
+                      (fun t =>
+                        t ^ (3 / 2) •
+                          inner ℂ F ((ABCFormal.MovingEvolution.halfLineUnitaryEvolution D 0 t) F))
+                      Filter.atTop
+                      (nhds
+                        (ABCFormal.fourierLead (ABCFormal.PoschlSeries.fullSurvivalDensity (q ^ 2) B ψ 0))) ∧
+                    ABCFormal.fourierLead (ABCFormal.PoschlSeries.fullSurvivalDensity (q ^ 2) B ψ 0) ≠ 0
+
+ABCFormal.PoschlSeries.projected_capped_residue
+∀ {q c E eig : ℝ} {ψ dψ : ℝ → ℝ},
+  max 6 (E + 6) ≤ q →
+    0 ≤ Real.log (c * q) →
+      ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+        ∀ {p : ℂ},
+          ‖p‖ < 1 / 2 →
+            p ≠ 0 →
+              ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) p 0 = 0 →
+                deriv (ABCFormal.PoschlSeries.wallValue q c) p ≠ 0 →
+                  Filter.Tendsto
+                    (fun k =>
+                      (p ^ 2 - k ^ 2) *
+                        ABCFormal.PoschlSeries.projectedResolvent (q ^ 2) (Real.log (c * q)) ψ k)
+                    (nhdsWithin p {p}ᶜ) (nhds (ABCFormal.PoschlSeries.survivalPole q c p ψ))
+
+ABCFormal.PoschlSeries.canonical_green_integrable_resolvent
+∀ {g : ℝ} (hg : 0 ≤ g) (B : ℝ) {p : ℂ},
+  0 < p.im →
+    p.im < 1 / 2 →
+      (p ^ 2).im ≠ 0 →
+        ∀ {ψ : ℝ → ℝ},
+          Continuous ψ →
+            ∀ (h2 : MeasureTheory.MemLp (fun x => ↑(ψ x)) 2 Twilight.halfLineMeasure),
+              MeasureTheory.IntegrableOn (fun y => Real.exp y * ‖ψ y‖) (Set.Ioi 0) MeasureTheory.volume →
+                have H := ABCFormal.PaperGreen.hamiltonian (ABCFormal.PoschlSeries.scatteringPotential g B) ⋯;
+                have F := MeasureTheory.MemLp.toLp (fun x => ↑(ψ x)) h2;
+                ∃ u,
+                  (u, p ^ 2 • u + F) ∈ H.graph ∧
+                    ↑↑u =ᵐ[Twilight.halfLineMeasure] fun x =>
+                      ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PoschlSeries.canonicalGreen g B p x y * ↑(ψ y)
+
+ABCFormal.PoschlSeries.regular_strip_bound
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ),
+      ∃ C,
+        0 ≤ C ∧
+          ∀ (p : ℂ),
+            |p.im| < 1 / 2 →
+              ∀ (x : ℝ), 0 ≤ x → ‖(ABCFormal.PoschlSeries.jostTransfer g B).s (p ^ 2) x‖ ≤ C * Real.exp x
+
+ABCFormal.PoschlSeries.projected_continuousAt
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ) {ψ : ℝ → ℝ},
+      Continuous ψ →
+        MeasureTheory.IntegrableOn (fun x => Real.exp x * ‖ψ x‖) (Set.Ioi 0) MeasureTheory.volume →
+          ∀ {p : ℂ},
+            |p.im| < 1 / 2 →
+              ABCFormal.PoschlSeries.rightJost g B p 0 ≠ 0 →
+                ContinuousAt (ABCFormal.PoschlSeries.projectedResolvent g B ψ) p
+
+ABCFormal.PoschlSeries.projected_actual_resolvent
+∀ {g : ℝ} (hg : 0 ≤ g) (B : ℝ) {ψ : ℝ → ℝ},
+  Continuous ψ →
+    MeasureTheory.IntegrableOn (fun x => Real.exp x * ‖ψ x‖) (Set.Ioi 0) MeasureTheory.volume →
+      ∀ (h₂ : MeasureTheory.MemLp (fun x => ↑(ψ x)) 2 Twilight.halfLineMeasure) {p : ℂ},
+        0 < p.im →
+          p.im < 1 / 2 →
+            ∀ (hz : (p ^ 2).im ≠ 0),
+              inner ℂ (MeasureTheory.MemLp.toLp (fun x => ↑(ψ x)) h₂)
+                  ((ABCFormal.MovingEvolution.halfLineResolvent
+                      (ABCFormal.MovingEvolution.DirichletFamily.fixed
+                        (ABCFormal.PoschlSeries.scatteringPotential g B) ⋯)
+                      0 (p ^ 2) hz)
+                    (MeasureTheory.MemLp.toLp (fun x => ↑(ψ x)) h₂)) =
+                ABCFormal.PoschlSeries.projectedResolvent g B ψ p
+
+ABCFormal.PoschlSeries.fullWaveProjection_high
+∀ {g B m : ℝ},
+  0 ≤ g →
+    0 ≤ B →
+      1 < m →
+        ∀ {ψ dψ : ℝ → ℝ},
+          Continuous ψ →
+            Continuous dψ →
+              (∀ (x : ℝ), 0 ≤ x → HasDerivAt ψ (dψ x) x) →
+                (∀ (x : ℝ), B ≤ x → ψ x = ψ B * Real.exp (-m * (x - B))) →
+                  ∃ C,
+                    0 ≤ C ∧
+                      ∀ (p : ℂ),
+                        -(1 / 4) ≤ p.im →
+                          1 ≤ |p.re| → |p.re| * ‖ABCFormal.PoschlSeries.fullWaveProjection g B ψ p‖ ≤ C
+
+ABCFormal.PoschlSeries.jost_compact_energy_strip
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B x R : ℝ),
+      ∃ d,
+        0 < d ∧
+          ∀ (z : ℂ),
+            z.re ∈ Set.Icc 0 R →
+              |z.im| ≤ d →
+                |(Twilight.energySqrt z).im| < 1 / 2 ∧
+                  ABCFormal.PoschlSeries.rightJost g B (Twilight.energySqrt z) x ≠ 0 ∧
+                    ABCFormal.PoschlSeries.rightJost g B (-Twilight.energySqrt z) x ≠ 0
+
+ABCFormal.PoschlSeries.fullCapFourier
+∀ {q c eig E : ℝ} {ψ dψ : ℝ → ℝ},
+  0 < c →
+    max 6 (E + 6) ≤ q →
+      ABCFormal.PoschlTeller.preparationRadius c E ≤ Real.log (c * q) →
+        ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+          have g := q ^ 2;
+          have B := Real.log (c * q);
+          have C := ABCFormal.fourierLead (ABCFormal.PoschlSeries.fullSurvivalDensity g B ψ 0);
+          C ≠ 0 ∧
+            Filter.Tendsto
+              (fun t =>
+                t ^ (3 / 2) •
+                  ∫ (e : ℝ) in Set.Ioi 0,
+                    Complex.exp (-Complex.I * ↑e * ↑t) * ABCFormal.PoschlSeries.greenProjection g B ψ ↑√e)
+              Filter.atTop (nhds C)
+
+ABCFormal.PoschlSeries.full_projected_source_residue
+∀ {q c : ℝ},
+  1 ≤ q →
+    ∀ {p : ℂ},
+      ‖p‖ < 1 / 2 →
+        p ≠ 0 →
+          ∀ {x : ℝ},
+            0 ≤ x →
+              ∀ {ψ : ℝ → ℝ},
+                Continuous ψ →
+                  (∀ (y : ℝ), 0 ≤ y → 0 ≤ ψ y) →
+                    MeasureTheory.IntegrableOn (fun y => Real.exp y * ψ y) (Set.Ioi 0) MeasureTheory.volume →
+                      ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) p 0 = 0 →
+                        deriv (ABCFormal.PoschlSeries.wallValue q c) p ≠ 0 →
+                          Filter.Tendsto
+                            (fun k =>
+                              (p ^ 2 - k ^ 2) *
+                                ∫ (y : ℝ) in Set.Ioi 0,
+                                  ABCFormal.PoschlSeries.pairGreen (q ^ 2) (Real.log (c * q)) k x y * ↑(ψ y))
+                            (nhdsWithin p {p}ᶜ)
+                            (nhds
+                              (ABCFormal.PoschlSeries.poleFactor (q ^ 2) (Real.log (c * q)) p *
+                                  ABCFormal.PoschlSeries.pairRegular (q ^ 2) (Real.log (c * q)) p x *
+                                ABCFormal.PoschlSeries.fullPoleCoupling q c p ψ))
+
+ABCFormal.PoschlSeries.projected_meromorphic
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ) {ψ : ℝ → ℝ},
+      Continuous ψ →
+        MeasureTheory.IntegrableOn (fun x => Real.exp x * ‖ψ x‖) (Set.Ioi 0) MeasureTheory.volume →
+          MeromorphicOn (ABCFormal.PoschlSeries.projectedResolvent g B ψ) {p | |p.im| < 1 / 2}
+
+ABCFormal.PoschlSeries.canonical_green_resolvent_L2_upper
+∀ {g : ℝ} (hg : 0 ≤ g) (B : ℝ) {p : ℂ},
+  0 < p.im →
+    have H := ABCFormal.PaperGreen.hamiltonian (ABCFormal.PoschlSeries.scatteringPotential g B) ⋯;
+    ∃ R,
+      (∀ (f u : ↥Twilight.HalfLineSpace), (u, p ^ 2 • u + f) ∈ H.graph ↔ u = R f) ∧
+        ∀ (φ : ↥Twilight.HalfLineSpace),
+          ↑↑(R φ) =ᵐ[Twilight.halfLineMeasure] fun x =>
+            ∫ (y : ℝ) in Set.Ioi 0, ABCFormal.PoschlSeries.canonicalGreen g B p x y * ↑↑φ y
+
+ABCFormal.PoschlSeries.jost_upper_physical
+∀ {g : ℝ}, 0 ≤ g → ∀ (B : ℝ) {p : ℂ}, 0 < p.im → ABCFormal.PoschlSeries.rightJost g B p 0 ≠ 0
+
+ABCFormal.PoschlSeries.kernel_exponential_bound
+∀ {g : ℝ},
+  0 ≤ g →
+    ∀ (B : ℝ) {p : ℂ},
+      0 < p.im →
+        p.im < 1 / 2 →
+          ∃ C,
+            0 ≤ C ∧
+              ∀ (x y : ℝ),
+                0 ≤ x →
+                  0 ≤ y → ‖ABCFormal.PoschlSeries.canonicalGreen g B p x y‖ ≤ C * Real.exp (-p.im * |x - y|)
+
+ABCFormal.PaperDirichletFamily.negative_jump_bound
+∀ (B : ABCFormal.MovingEvolution.DirichletFamily) (q : ℝ),
+  (∀ (u : ↥(ABCFormal.MovingEvolution.closedHalfLineHamiltonian B q).domain),
+      0 ≤ (inner ℂ (↑u) (↑(ABCFormal.MovingEvolution.closedHalfLineHamiltonian B q) u)).re) →
+    ∀ (f g : ↥Twilight.HalfLineSpace) {E η : ℝ},
+      E < 0 →
+        0 < η → ‖ABCFormal.MovingEvolution.scalarJump B q f g E η‖ ≤ ‖g‖ * (2 * η * (1 / -E * (1 / -E))) * ‖f‖
+
+## 8.8  thm:c-application  theorem
+
+ABCFormal.PoschlSeries.capped_first_mode_coupling
+∀ {c E p₀ : ℝ} {eig : ℝ → ℝ} {p : ℝ → ℂ} {ψ dψ : ℝ → ℝ → ℝ},
+  0 < c →
+    0 ≤ E →
+      0 < p₀ →
+        p₀ < 1 / 2 →
+          Filter.Tendsto p Filter.atTop (nhds ↑p₀) →
+            (∀ᶠ (q : ℝ) in Filter.atTop,
+                ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) (eig q) E (ψ q) (dψ q)) →
+              (∀ (u v : ℝ → ℝ),
+                  ABCFormal.DirichletZeroSolution
+                      (fun x => ABCFormal.PoschlSeries.liouvillePotential c x - p₀ ^ 2) u v →
+                    ∀ (x : ℝ), 0 < x → 0 < u x) →
+                ∃ m M,
+                  0 < m ∧
+                    ∀ᶠ (q : ℝ) in Filter.atTop,
+                      m ≤ ‖ABCFormal.PoschlSeries.fullPoleCoupling q c (p q) (ψ q)‖ ∧
+                        ‖ABCFormal.PoschlSeries.fullPoleCoupling q c (p q) (ψ q)‖ ≤ M
+
+ABCFormal.PoschlSeries.ground_twilight_actions
+∀ᶠ (c : ℝ) in Filter.atTop,
+  ∃ p eig ψ dψ,
+    have B := fun q => Real.log (c * q);
+    have S := fun q => ABCFormal.PoschlTeller.resonanceAction q (B q) (p q);
+    have X := fun q R => ABCFormal.PoschlSeries.cappedScaledTwilight q c R (p q) (ψ q);
+    (∀ᶠ (q : ℝ) in Filter.atTop,
+        0 < B q - ABCFormal.PoschlTeller.turningRadius q √(p q ^ 2).re ∧
+          ABCFormal.PoschlSeries.rightJost (q ^ 2) (B q) (p q) 0 = 0 ∧
+            deriv (ABCFormal.PoschlSeries.wallValue q c) (p q) ≠ 0 ∧
+              ABCFormal.PoschlSeries.CappedPreparation q (B q) (eig q) (ABCFormal.CapShooting.energyUpper c)
+                  (ψ q) (dψ q) ∧
+                ABCFormal.fourierLead (ABCFormal.PoschlSeries.fullSurvivalDensity (q ^ 2) (B q) (ψ q) 0) ≠
+                  0) ∧
+      Filter.Tendsto (fun q => Real.log (1 / (-2 * (p q ^ 2).im)) / S q) Filter.atTop (nhds 2) ∧
+        Filter.Tendsto (fun q => ABCFormal.PoschlSeries.cappedSurvivalTwilight q c (p q) (ψ q) / S q)
+            Filter.atTop (nhds 10) ∧
+          Filter.Tendsto (fun q => X q (ABCFormal.PoschlSeries.allowedEdge q (B q) (eig q)) / S q)
+              Filter.atTop (nhds 10) ∧
+            Filter.Tendsto (fun q => X q (B q) / S q) Filter.atTop (nhds 9)
+
+ABCFormal.PoschlSeries.physical_allowed_and_survival_crossings
+∀ᶠ (c : ℝ) in Filter.atTop,
+  ∃ p e ψ dψ,
+    have B := fun q => Real.log (c * q);
+    have r := fun q => ABCFormal.PoschlTeller.turningRadius q √(p q ^ 2).re;
+    have γ := fun q => -2 * (p q ^ 2).im;
+    have S := fun q => ABCFormal.PoschlTeller.resonanceAction q (B q) (p q);
+    have I := fun q => ABCFormal.PoschlSeries.allowedEdge q (B q) (e q);
+    have s := fun q => ABCFormal.PoschlSeries.cappedSurvivalTwilight q c (p q) (ψ q);
+    have v := fun q => ABCFormal.PoschlSeries.cappedScaledTwilight q c (I q) (p q) (ψ q);
+    (∀ᶠ (q : ℝ) in Filter.atTop,
+        0 < B q - r q ∧
+          B q - r q < B q + r q ∧
+            0 < γ q ∧
+              ABCFormal.PoschlSeries.rightJost (q ^ 2) (B q) (p q) 0 = 0 ∧
+                deriv (ABCFormal.PoschlSeries.wallValue q c) (p q) ≠ 0 ∧
+                  ABCFormal.PoschlSeries.CappedPreparation q (B q) (e q) (ABCFormal.CapShooting.energyUpper c)
+                      (ψ q) (dψ q) ∧
+                    ABCFormal.PoschlSeries.CappedGroundRealization q (B q) (e q) (ψ q) (dψ q) ∧
+                      (∀ (x : ℝ),
+                          ABCFormal.PoschlSeries.IsLateEnvelope
+                              ‖ABCFormal.PoschlSeries.survivalPole q c (p q) (ψ q)‖
+                              ‖ABCFormal.fourierLead
+                                  (ABCFormal.PoschlSeries.fullSurvivalDensity (q ^ 2) (B q) (ψ q) 0)‖
+                              (γ q) x ↔
+                            x = s q) ∧
+                        ∀ (x : ℝ),
+                          ABCFormal.PoschlSeries.IsLateEnvelope
+                              (ABCFormal.PoschlSeries.cappedPoleNorm q c (I q) (p q) (ψ q))
+                              (ABCFormal.PoschlSeries.cappedCutNorm q (B q) (I q) (ψ q)) (γ q) x ↔
+                            x = v q) ∧
+      Filter.Tendsto (fun q => Real.log (1 / γ q) / S q) Filter.atTop (nhds 2) ∧
+        Filter.Tendsto (fun q => s q / S q) Filter.atTop (nhds 10) ∧
+          Filter.Tendsto (fun q => v q / S q) Filter.atTop (nhds 10)
+
+ABCFormal.PoschlSeries.cavity_wall_lower
+∀ {q c : ℝ},
+  1 ≤ q →
+    0 < c →
+      Real.sinh (Real.pi * q) / (Real.pi * q) * Real.exp (-2 / c ^ 2) / (4 * Real.exp 1 * q ^ 2) ≤
+        ABCFormal.PoschlSeries.realProfile (q ^ 2) (ABCFormal.PoschlSeries.wallArgument (Real.log (c * q)) 0)
+
+ABCFormal.PoschlSeries.cavity_wall_log_limit
+∀ {c : ℝ},
+  0 < c →
+    Filter.Tendsto
+      (fun q =>
+        Real.log
+            (ABCFormal.PoschlSeries.realProfile (q ^ 2)
+              (ABCFormal.PoschlSeries.wallArgument (Real.log (c * q)) 0)) /
+          (Real.pi * q))
+      Filter.atTop (nhds 1)
+
+ABCFormal.PoschlSeries.cap_tight_bounds
+∀ {c : ℝ},
+  0 < c →
+    ∀ (E : ℝ),
+      0 ≤ E →
+        ∃ L K,
+          1 ≤ L ∧
+            0 < K ∧
+              ∀ᶠ (q : ℝ) in Filter.atTop,
+                ∀ (eig : ℝ) (ψ dψ : ℝ → ℝ),
+                  ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+                    (∀ x ∈ Set.Icc L (Real.log (c * q)),
+                        (ABCFormal.PoschlSeries.regularValue (q ^ 2) (Real.log (c * q)) 0 x).re * ψ x ≤
+                          K * Real.exp (-x)) ∧
+                      eig *
+                          ∫ (x : ℝ) in 0..Real.log (c * q),
+                            (ABCFormal.PoschlSeries.regularValue (q ^ 2) (Real.log (c * q)) 0 x).re * ψ x ≤
+                        K
+
+ABCFormal.PoschlSeries.cap_exterior_overlap
+∀ {u v ψ : ℝ → ℝ} {q m B : ℝ},
+  ABCFormal.DirichletZeroSolution (fun x => q ^ 2 / Real.cosh (x - B) ^ 2) u v →
+    4 ≤ q →
+      q - 1 ≤ m →
+        0 ≤ B →
+          0 ≤ ψ B →
+            Continuous ψ →
+              (∀ (x : ℝ), B ≤ x → ψ x = ψ B * Real.exp (-m * (x - B))) →
+                MeasureTheory.IntegrableOn (fun x => u x * ψ x) (Set.Ioi B) MeasureTheory.volume ∧
+                  ∫ (x : ℝ) in Set.Ioi B, u x * ψ x ≤ 2 * Real.exp 4 * ((v B + m * u B) * ψ B)
+
+ABCFormal.PoschlSeries.capped_overlap_log_cost
+∀ {c E : ℝ} {eig : ℝ → ℝ} {ψ dψ : ℝ → ℝ → ℝ},
+  0 < c →
+    0 ≤ E →
+      (∀ᶠ (q : ℝ) in Filter.atTop,
+          ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) (eig q) E (ψ q) (dψ q)) →
+        Filter.Tendsto
+          (fun q => Real.log (ABCFormal.PoschlSeries.capOverlap q (Real.log (c * q)) (ψ q)) / (Real.pi * q))
+          Filter.atTop (nhds 0)
+
+ABCFormal.PoschlSeries.cavity_pole_slope_actions
+∀ {p : ℝ → ℂ} {p₀ c : ℝ},
+  0 < c →
+    0 < p₀ →
+      p₀ < 1 / 2 →
+        Filter.Tendsto p Filter.atTop (nhds ↑p₀) →
+          (∀ᶠ (q : ℝ) in Filter.atTop,
+              ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) (p q) 0 = 0) →
+            Filter.Tendsto (fun q => Real.log ‖ABCFormal.PoschlSeries.wallSlope q c (p q)‖ / (Real.pi * q))
+                Filter.atTop (nhds 1) ∧
+              Filter.Tendsto
+                  (fun q => Real.log ‖deriv (ABCFormal.PoschlSeries.wallValue q c) (p q)‖ / (Real.pi * q))
+                  Filter.atTop (nhds 1) ∧
+                ∀ᶠ (q : ℝ) in Filter.atTop,
+                  0 < ‖ABCFormal.PoschlSeries.wallSlope q c (p q)‖ ∧
+                    0 < ‖deriv (ABCFormal.PoschlSeries.wallValue q c) (p q)‖
+
+ABCFormal.PoschlSeries.cavity_pole_factor_action
+∀ {p : ℝ → ℂ} {p₀ c : ℝ},
+  0 < c →
+    0 < p₀ →
+      p₀ < 1 / 2 →
+        Filter.Tendsto p Filter.atTop (nhds ↑p₀) →
+          (∀ᶠ (q : ℝ) in Filter.atTop,
+              ABCFormal.PoschlSeries.rightJost (q ^ 2) (Real.log (c * q)) (p q) 0 = 0) →
+            Filter.Tendsto
+                (fun q =>
+                  Real.log ‖ABCFormal.PoschlSeries.poleFactor (q ^ 2) (Real.log (c * q)) (p q)‖ /
+                    (Real.pi * q))
+                Filter.atTop (nhds 0) ∧
+              ∀ᶠ (q : ℝ) in Filter.atTop,
+                ABCFormal.PoschlSeries.poleFactor (q ^ 2) (Real.log (c * q)) (p q) ≠ 0 ∧
+                  deriv (ABCFormal.PoschlSeries.wallValue q c) (p q) ≠ 0
+
+ABCFormal.PoschlSeries.first_mode_nodeless
+∀ {P₀ : ℝ → ℝ},
+  Filter.Tendsto (fun c => P₀ c * Real.log c) Filter.atTop (nhds Real.pi) →
+    (∀ᶠ (c : ℝ) in Filter.atTop,
+        0 < P₀ c ∧
+          P₀ c < 1 / 2 ∧
+            ABCFormal.PoschlSeries.limitingWall c ↑(P₀ c) = 0 ∧
+              deriv (ABCFormal.PoschlSeries.limitingWall c) ↑(P₀ c) ≠ 0) →
+      ∀ᶠ (c : ℝ) in Filter.atTop,
+        ∀ (u v : ℝ → ℝ),
+          ABCFormal.DirichletZeroSolution (fun x => ABCFormal.PoschlSeries.liouvillePotential c x - P₀ c ^ 2)
+              u v →
+            ∀ (x : ℝ), 0 < x → 0 < u x
+
+ABCFormal.PoschlSeries.capped_full_pole_tight
+∀ {c E : ℝ},
+  0 < c →
+    0 ≤ E →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ (R : ℝ),
+            ∃ L,
+              R ≤ L ∧
+                0 ≤ L ∧
+                  ∀ᶠ (q : ℝ) in Filter.atTop,
+                    ∀ (eig : ℝ) (ψ dψ : ℝ → ℝ) (p : ℂ),
+                      ABCFormal.PoschlSeries.CappedPreparation q (Real.log (c * q)) eig E ψ dψ →
+                        ‖p‖ ≤ 1 / 2 →
+                          p ≠ 0 →
+                            MeasureTheory.IntegrableOn
+                                (fun x =>
+                                  ABCFormal.PoschlSeries.pairRegular (q ^ 2) (Real.log (c * q)) p x * ↑(ψ x))
+                                (Set.Ioi L) MeasureTheory.volume ∧
+                              ∫ (x : ℝ) in Set.Ioi L,
+                                  ‖ABCFormal.PoschlSeries.pairRegular (q ^ 2) (Real.log (c * q)) p x *
+                                      ↑(ψ x)‖ ≤
+                                ε
+
+ABCFormal.PoschlTeller.action_exact
+∀ {q p : ℝ} (B : ℝ),
+  0 < p →
+    p < q →
+      ∫ (x : ℝ) in B - ABCFormal.PoschlTeller.turningRadius q p..B + ABCFormal.PoschlTeller.turningRadius q p,
+          √(ABCFormal.PoschlTeller.potential q B x - p ^ 2) =
+        Real.pi * (q - p)
+
+## 9.1  prop:fermi-sources  proposition
+
+ABCFormal.FermiGas.meanWellNumber_summable
+∀ (B : ABCFormal.ProfileModel.Barrier) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    ∀ (q t : ℝ), Summable fun k => w k * ABCFormal.FermiGas.exactModeNorm B q t k ^ 2
+
+ABCFormal.FermiGas.modeVector_zero_extended
+∀ (B : ABCFormal.ProfileModel.Barrier) (k : ℕ),
+  ↑↑(ABCFormal.FermiGas.modeVector B k) =ᵐ[Twilight.halfLineMeasure]
+    (Set.Ioc 0 B.a).indicator fun x => ↑(ABCFormal.FermiGas.boxMode B.a k x)
+
+ABCFormal.FermiGas.modeVector_inner
+∀ (B : ABCFormal.ProfileModel.Barrier) (k l : ℕ),
+  inner ℂ (ABCFormal.FermiGas.modeVector B k) (ABCFormal.FermiGas.modeVector B l) = if k = l then 1 else 0
+
+ABCFormal.FermiGas.modeVector_ground
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  ABCFormal.FermiGas.modeVector B 0 = ABCFormal.MovingEvolution.boxedState B
+
+ABCFormal.FermiGas.modeSource_analytic
+∀ {a : ℝ} (k : ℕ), 0 ≤ a → ∀ (z : ℂ), AnalyticAt ℂ (ABCFormal.FermiGas.modeSource a k) z
+
+ABCFormal.FermiGas.modeSource_wronskian
+∀ {a : ℝ},
+  0 < a →
+    ∀ (k : ℕ) (z : ℂ),
+      (↑(ABCFormal.FermiGas.modeFreq a k) ^ 2 - z) * ABCFormal.FermiGas.modeSource a k z =
+        (-1) ^ k * ↑(ABCFormal.FermiGas.modeFreq a k) * ↑√(2 / a) * ABCFormal.Square.well 0 a z
+
+ABCFormal.FermiGas.modeSource_zero
+∀ {a : ℝ},
+  0 < a →
+    ∀ (k : ℕ),
+      ABCFormal.FermiGas.modeSource a k 0 =
+        ↑(ABCFormal.FermiGas.modeWeight k) * ABCFormal.ProfileEndpoint.projection a 0
+
+ABCFormal.FermiGas.modeSource_ratio
+∀ {a : ℝ},
+  0 < a →
+    ∀ (k : ℕ) {z : ℂ},
+      ↑(ABCFormal.FermiGas.modeFreq a k) ^ 2 - z ≠ 0 →
+        ABCFormal.FermiGas.modeSource a k z =
+          ↑(ABCFormal.FermiGas.modeWeight k) * ABCFormal.ProfileEndpoint.projection a z *
+            ((1 - z / ↑(ABCFormal.ProfileBox.freq a) ^ 2) / (1 - z / ↑(ABCFormal.FermiGas.modeFreq a k) ^ 2))
+
+ABCFormal.FermiGas.modeSource_first_energy
+∀ {a : ℝ},
+  0 < a →
+    ∀ (k : ℕ),
+      ABCFormal.FermiGas.modeSource a k (↑(ABCFormal.ProfileBox.freq a) ^ 2) =
+        if k = 0 then ↑(1 / ABCFormal.ProfileBox.scale a) else 0
+
+ABCFormal.FermiGas.modeSource_zero_norm_le
+∀ {a : ℝ}, 0 < a → ∃ C, 0 < C ∧ ∀ (k : ℕ), ‖ABCFormal.FermiGas.modeSource a k 0‖ ≤ C
+
+ABCFormal.FermiGas.modeSource_high
+∀ {a : ℝ} (k : ℕ),
+  0 < a →
+    ∃ P C, 0 ≤ C ∧ ∀ (p : ℂ), P ≤ ‖p‖ → |p.im| ≤ 1 → ‖p‖ ^ 3 * ‖ABCFormal.FermiGas.modeSource a k (p ^ 2)‖ ≤ C
+
+ABCFormal.FermiGas.modeSource_strip_bound
+∀ (B : ABCFormal.ProfileModel.Barrier),
+  ∃ R C,
+    1 ≤ R ∧
+      0 < C ∧
+        ∀ (k : ℕ) (z : ℂ),
+          0 ≤ z.re →
+            |z.im| ≤ 1 →
+              ‖ABCFormal.FermiGas.modeSource B.a k z‖ ≤
+                C * (↑k + 1) ^ 3 * ABCFormal.MovingBottom.majorant R z.re
+
+## 9.2  prop:fermi-fixed  proposition
+
+ABCFormal.FermiGas.fixed_scaled_majorant
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ),
+  ∃ K,
+    0 ≤ K ∧
+      ∀ᶠ (t : ℝ) in Filter.atTop,
+        ∀ (k : ℕ),
+          ∀ x ∈ Set.Icc 0 B.a,
+            ‖t ^ (3 / 2) • ABCFormal.FermiGas.modeGreen B k q x t‖ ≤ K * ABCFormal.FermiGas.level k ^ 3
+
+ABCFormal.FermiGas.fixed_mode_strong
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) (k : ℕ),
+  Filter.Tendsto (fun t => ABCFormal.FermiGas.fixedModeError B q t k) Filter.atTop (nhds 0)
+
+ABCFormal.FermiGas.weighted_fixed_height_wave
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    Filter.Tendsto (fun t => ∑' (k : ℕ), w k * ABCFormal.FermiGas.fixedModeError B q t k ^ 2) Filter.atTop
+      (nhds 0)
+
+ABCFormal.FermiGas.weighted_fixed_height
+∀ (B : ABCFormal.ProfileModel.Barrier) (q : ℝ) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    Filter.Tendsto (fun t => t ^ 3 * ABCFormal.FermiGas.meanWellNumber B w q t) Filter.atTop
+      (nhds (B.tailNorm B.boxedSource q ^ 2 * ABCFormal.FermiGas.thresholdMass w))
+
+## 9.3  thm:fermi-window  theorem
+
+ABCFormal.FermiGas.mode_evolution_eq_green
+∀ (B : ABCFormal.ProfileModel.Barrier) (k : ℕ) (q t : ℝ),
+  ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+            { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+          (ABCFormal.FermiGas.modeVector B k)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+    fun x => ABCFormal.FermiGas.modeGreen B k q x t
+
+ABCFormal.FermiGas.mode_unitary_contour
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ᶠ (q : ℝ) in Filter.atTop,
+      ∀ (k : ℕ) (t : ℝ),
+        0 ≤ t →
+          ↑↑((ABCFormal.MovingEvolution.halfLineUnitaryEvolution
+                    { value := ABCFormal.MovingEvolution.profilePotential B, bounded := ⋯ } q t)
+                  (ABCFormal.FermiGas.modeVector B k)) =ᵐ[MeasureTheory.volume.restrict (Set.Ioc 0 B.a)]
+            fun x =>
+            ABCFormal.MovingWindow.poleTerm B P (ABCFormal.FermiGas.modeMomentumSource B k) q x t +
+                ABCFormal.ProfileModel.Barrier.movingCut (ABCFormal.FermiGas.modeMultiplier B k) P q x t +
+              ABCFormal.MovingContour.horizontal (B.stripSource q x (ABCFormal.FermiGas.modeSource B.a k))
+                (2 * ABCFormal.ProfileModel.Barrier.Gamma P q) t
+
+ABCFormal.FermiGas.unitSource_path
+∀ {a : ℝ},
+  0 < a →
+    ∀ (N : ℝ → ℕ) {Z : ℝ → ℂ},
+      Filter.Tendsto Z Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun q => ABCFormal.FermiGas.unitSource a (N q) (Z q)) Filter.atTop (nhds 1)
+
+ABCFormal.FermiGas.mode_cut_compare
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {η : ℝ},
+      0 < η →
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (k : ℕ),
+            ∀ x ∈ Set.Icc 0 B.a,
+              ∀ (t : ℝ),
+                8 * B.action q ≤ ABCFormal.ProfileModel.Barrier.Gamma P q * t →
+                  ‖↑(B.K q) ^ 2 *
+                        (t ^ (3 / 2) •
+                            ABCFormal.ProfileModel.Barrier.movingCut (ABCFormal.FermiGas.modeMultiplier B k) P
+                              q x t -
+                          ABCFormal.fourierLead (ABCFormal.FermiGas.modeMultiplier B k q x 0))‖ ≤
+                    η / ABCFormal.FermiGas.level k
+
+ABCFormal.FermiGas.mode_bottom_bound
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∃ C,
+      0 ≤ C ∧
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (k : ℕ),
+            ∀ x ∈ Set.Icc 0 B.a,
+              ∫ (E : ℝ) in Set.Ioi 0,
+                  ‖B.stripSource q x (ABCFormal.FermiGas.modeSource B.a k)
+                      (ABCFormal.MovingContour.pt E (-(2 * ABCFormal.ProfileModel.Barrier.Gamma P q)))‖ ≤
+                C * B.K q ^ 4 * (↑k + 1) ^ 3
+
+ABCFormal.FermiGas.mode_horizontal_small
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {η : ℝ},
+      0 < η →
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (k : ℕ),
+            ∀ x ∈ Set.Icc 0 B.a,
+              ∀ (t : ℝ),
+                ABCFormal.MovingWindow.InWindow B P q t →
+                  B.K q ^ 2 * t ^ (3 / 2) *
+                      ‖ABCFormal.MovingContour.horizontal
+                          (B.stripSource q x (ABCFormal.FermiGas.modeSource B.a k))
+                          (2 * ABCFormal.ProfileModel.Barrier.Gamma P q) t‖ ≤
+                    η * (↑k + 1) ^ 3
+
+ABCFormal.FermiGas.uniform_orbital_window
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          ∀ (t : ℝ),
+            ABCFormal.MovingWindow.InWindow B P q t →
+              ∀ (k : ℕ),
+                ABCFormal.FermiGas.modeWaveError B P q t k ≤
+                  ABCFormal.FermiGas.groundTailScale B q t *
+                    (ε / ABCFormal.FermiGas.level k + ε * ABCFormal.FermiGas.level k ^ 3)
+
+ABCFormal.FermiGas.weighted_window_limit
+∀ {ι : Type u_1} {T : Type u_2} {l : Filter ι} {I : ι → T → Prop} {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    ∀ {e : ι → T → ℕ → ℝ} {a b : ι → ℝ},
+      Filter.Tendsto a l (nhds 0) →
+        Filter.Tendsto b l (nhds 0) →
+          (∀ᶠ (q : ι) in l,
+              ∀ (t : T),
+                I q t →
+                  ∀ (k : ℕ),
+                    0 ≤ e q t k ∧
+                      e q t k ≤ a q / ABCFormal.FermiGas.level k + b q * ABCFormal.FermiGas.level k ^ 3) →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (q : ι) in l,
+                  ∀ (t : T), I q t → (∑' (k : ℕ), w k * e q t k ^ 2) / ABCFormal.FermiGas.thresholdMass w < ε
+
+ABCFormal.FermiGas.weighted_window_estimate
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (t : ℝ),
+                ABCFormal.MovingWindow.InWindow B P q t →
+                  (Summable fun k => w k * ABCFormal.FermiGas.modeWaveError B P q t k ^ 2) ∧
+                    ∑' (k : ℕ), w k * ABCFormal.FermiGas.modeWaveError B P q t k ^ 2 ≤
+                      ε * (ABCFormal.FermiGas.groundTailScale B q t ^ 2 * ABCFormal.FermiGas.thresholdMass w)
+
+ABCFormal.FermiGas.weighted_window_wave
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        Filter.Tendsto
+          (ABCFormal.MovingWindow.windowSup (ABCFormal.MovingWindow.InWindow B P)
+            (ABCFormal.FermiGas.weightedWaveError B P w) (ABCFormal.FermiGas.thresholdNumber B w))
+          Filter.atTop (nhds 0)
+
+ABCFormal.FermiGas.weighted_window_domain
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        ∀ᶠ (q : ℝ) in Filter.atTop,
+          (∃ t, ABCFormal.MovingWindow.InWindow B P q t) ∧
+            ∀ (t : ℝ),
+              ABCFormal.MovingWindow.InWindow B P q t → 0 < ABCFormal.FermiGas.thresholdNumber B w q t
+
+ABCFormal.FermiGas.weighted_model_lower
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (t : ℝ),
+                ABCFormal.MovingWindow.InWindow B P q t →
+                  (Summable fun k => w k * ABCFormal.FermiGas.leadingModeNorm B P q t k ^ 2) ∧
+                    c * (ABCFormal.FermiGas.groundTailScale B q t ^ 2 * ABCFormal.FermiGas.thresholdMass w) ≤
+                        ABCFormal.FermiGas.leadingWellNumber B P w q t ∧
+                      0 < ABCFormal.FermiGas.leadingWellNumber B P w q t
+
+ABCFormal.FermiGas.weighted_window_number_estimate
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∀ᶠ (q : ℝ) in Filter.atTop,
+              ∀ (t : ℝ),
+                ABCFormal.MovingWindow.InWindow B P q t →
+                  |ABCFormal.FermiGas.meanWellNumber B w q t -
+                        ABCFormal.FermiGas.leadingWellNumber B P w q t| ≤
+                    ε * ABCFormal.FermiGas.leadingWellNumber B P w q t
+
+ABCFormal.FermiGas.weighted_window_number
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        Filter.Tendsto
+          (ABCFormal.MovingWindow.windowSup (ABCFormal.MovingWindow.InWindow B P)
+            (fun q t =>
+              |ABCFormal.FermiGas.meanWellNumber B w q t - ABCFormal.FermiGas.leadingWellNumber B P w q t|)
+            (ABCFormal.FermiGas.leadingWellNumber B P w))
+          Filter.atTop (nhds 0)
+
+## 9.4  cor:fermi-crossing  corollary
+
+ABCFormal.FermiGas.pole_summable
+∀ (B : ABCFormal.ProfileModel.Barrier) (P : ℝ → ℂ) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    ∀ (q : ℝ), Summable fun k => w k * B.poleNorm P (ABCFormal.FermiGas.modeMomentumSource B k) q ^ 2
+
+ABCFormal.FermiGas.sourceIntensity_continuous
+∀ {a : ℝ},
+  0 < a →
+    ∀ {w : ℕ → ℝ}, ABCFormal.FermiGas.IsOccupation w → Continuous (ABCFormal.FermiGas.sourceIntensity a w)
+
+ABCFormal.FermiGas.weighted_pole_square
+∀ (B : ABCFormal.ProfileModel.Barrier) (P : ℝ → ℂ) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    ∀ (q : ℝ),
+      B.poleNorm P (ABCFormal.FermiGas.envelopeSource B w) q ^ 2 =
+        ∑' (k : ℕ), w k * B.poleNorm P (ABCFormal.FermiGas.modeMomentumSource B k) q ^ 2
+
+ABCFormal.FermiGas.weighted_pole_limit
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        Filter.Tendsto
+          (fun q => ∑' (k : ℕ), w k * B.poleNorm P (ABCFormal.FermiGas.modeMomentumSource B k) q ^ 2)
+          Filter.atTop (nhds (w 0))
+
+ABCFormal.FermiGas.weighted_tail
+∀ (B : ABCFormal.ProfileModel.Barrier) {w : ℕ → ℝ},
+  ABCFormal.FermiGas.IsOccupation w →
+    ∀ (q : ℝ),
+      B.tailNorm (ABCFormal.FermiGas.envelopeSource B w) q =
+        B.tailNorm B.boxedSource q * √(ABCFormal.FermiGas.thresholdMass w)
+
+ABCFormal.FermiGas.fifth_power_crossing
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P →
+    ∀ {w : ℕ → ℝ},
+      ABCFormal.FermiGas.IsOccupation w →
+        have X := B.twilight P (ABCFormal.FermiGas.envelopeSource B w);
+        Filter.Tendsto
+          (fun q =>
+            X q ^ 3 * Real.exp (-X q) /
+              (ABCFormal.ProfileModel.Barrier.Gamma P q / ABCFormal.ProfileBox.freq B.a ^ 2) ^ 5)
+          Filter.atTop (nhds (Real.pi / 96 * ABCFormal.FermiGas.statisticalFactor w))
+
+ABCFormal.FermiGas.weighted_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) {P : ℝ → ℂ},
+  B.GroundPole P → ∀ {w : ℕ → ℝ}, ABCFormal.FermiGas.IsOccupation w → ABCFormal.FermiGas.GasCrossing B P w
+
+ABCFormal.FermiGas.filled_factor
+∀ {N : ℕ},
+  0 < N →
+    ABCFormal.FermiGas.statisticalFactor (ABCFormal.FermiGas.filled N) =
+      ∑ k ∈ Finset.range N, 1 / ABCFormal.FermiGas.level k ^ 2
+
+ABCFormal.FermiGas.filled_window_wave
+∀ (B : ABCFormal.ProfileModel.Barrier) {N : ℕ},
+  0 < N →
+    ∃ P,
+      B.GroundPole P ∧
+        Filter.Tendsto
+          (ABCFormal.MovingWindow.windowSup (ABCFormal.MovingWindow.InWindow B P)
+            (ABCFormal.FermiGas.weightedWaveError B P (ABCFormal.FermiGas.filled N))
+            (ABCFormal.FermiGas.thresholdNumber B (ABCFormal.FermiGas.filled N)))
+          Filter.atTop (nhds 0)
+
+ABCFormal.FermiGas.single_thresholdMass
+ABCFormal.FermiGas.thresholdMass (ABCFormal.FermiGas.filled 1) = 1
+
+ABCFormal.FermiGas.two_thresholdMass
+ABCFormal.FermiGas.thresholdMass (ABCFormal.FermiGas.filled 2) = 5 / 4
+
+ABCFormal.FermiGas.filled_box_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) {N : ℕ},
+  0 < N → ∃ P, B.GroundPole P ∧ ABCFormal.FermiGas.GasCrossing B P (ABCFormal.FermiGas.filled N)
+
+ABCFormal.FermiGas.fermiDirac_isOccupation
+∀ {β μ E₁ g : ℝ},
+  0 < β → 0 < E₁ → 0 < g → ABCFormal.FermiGas.IsOccupation (ABCFormal.FermiGas.fermiDirac β μ E₁ g)
+
+ABCFormal.FermiGas.fermi_dirac_twilight
+∀ (B : ABCFormal.ProfileModel.Barrier) {β μ g : ℝ},
+  0 < β →
+    0 < g →
+      have w := ABCFormal.FermiGas.fermiDirac β μ (ABCFormal.ProfileBox.freq B.a ^ 2) g;
+      ∃ P,
+        B.GroundPole P ∧
+          ABCFormal.FermiGas.GasCrossing B P w ∧
+            1 ≤ ABCFormal.FermiGas.statisticalFactor w ∧
+              ABCFormal.FermiGas.statisticalFactor w ≤ Real.pi ^ 2 / 6
+
+ABCFormal.FermiGas.fermi_dirac_window_wave
+∀ (B : ABCFormal.ProfileModel.Barrier) {β μ g : ℝ},
+  0 < β →
+    0 < g →
+      ∃ P,
+        B.GroundPole P ∧
+          have w := ABCFormal.FermiGas.fermiDirac β μ (ABCFormal.ProfileBox.freq B.a ^ 2) g;
+          Filter.Tendsto
+            (ABCFormal.MovingWindow.windowSup (ABCFormal.MovingWindow.InWindow B P)
+              (ABCFormal.FermiGas.weightedWaveError B P w) (ABCFormal.FermiGas.thresholdNumber B w))
+            Filter.atTop (nhds 0)
+
+ABCFormal.FermiGas.fermi_dirac_window_number
+∀ (B : ABCFormal.ProfileModel.Barrier) {β μ g : ℝ},
+  0 < β →
+    0 < g →
+      ∃ P,
+        B.GroundPole P ∧
+          have w := ABCFormal.FermiGas.fermiDirac β μ (ABCFormal.ProfileBox.freq B.a ^ 2) g;
+          Filter.Tendsto
+            (ABCFormal.MovingWindow.windowSup (ABCFormal.MovingWindow.InWindow B P)
+              (fun q t =>
+                |ABCFormal.FermiGas.meanWellNumber B w q t - ABCFormal.FermiGas.leadingWellNumber B P w q t|)
+              (ABCFormal.FermiGas.leadingWellNumber B P w))
+            Filter.atTop (nhds 0)

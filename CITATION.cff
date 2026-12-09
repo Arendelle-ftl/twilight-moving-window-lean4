@@ -1,0 +1,33 @@
+# Citation metadata. GitHub shows it under "Cite this repository", and Zenodo
+# reads it when it archives a release. Zenodo takes the version number and the
+# date from the release itself, so they are not repeated here.
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it."
+type: software
+title: "Threshold amplitudes and twilight times for half-line tunnelling: Lean 4 formalization"
+abstract: >-
+  Lean 4 formalization that accompanies the article "Threshold amplitudes and
+  twilight times for half-line tunnelling" by Tinglong Feng. Every numbered
+  statement of the article is mapped to compiled Lean declarations: the
+  threshold criterion and the late-crossing condition for a half-line
+  Schrödinger operator with a tunnelling barrier, the uniform approximation of
+  the exact evolution on the twilight window, and the applications to the
+  square barrier, an exterior offset, the Pöschl–Teller barrier and a Fermi
+  gas. The project compiles with Lean 4.36.0 and a pinned commit of mathlib.
+  An axiom audit finds only the axioms propext, Classical.choice and
+  Quot.sound.
+authors:
+  - family-names: Feng
+    given-names: Tinglong
+    orcid: "https://orcid.org/0000-0002-3605-6597"
+    affiliation: "Institute of Science and Technology Austria"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - mathlib
+  - formalized mathematics
+  - shape resonance
+  - spectral threshold
+  - long-time asymptotics
+  - one-dimensional Schrödinger operator
+  - tunnelling

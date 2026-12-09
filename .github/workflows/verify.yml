@@ -1,0 +1,99 @@
+name: Lean 4.36 verification
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean toolchain on the fresh runner
+        run: |
+          # Android, .NET and GHC are preinstalled on this disposable VM.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
+            | tar --zstd --strip-components=1 -xf - -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+          echo "MATHLIB_CACHE_DIR=$RUNNER_TEMP/mathlib-cache" >> "$GITHUB_ENV"
+          git rev-parse HEAD | tee verification/project-commit.txt
+
+      - name: Fetch pinned external dependencies
+        run: |
+          lean --version | tee verification/toolchain.txt
+          lake --version | tee -a verification/toolchain.txt
+          test ! -e .lake/build
+          # Fetch only the mathlib modules imported by our sources and their dependencies.
+          mapfile -t imports < <(git grep -h '^import Mathlib' -- '*.lean' | awk '{print $2}' | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}" 2>&1 | tee verification/dependencies.log
+          python3 - <<'PY' | tee verification/package-commits.txt
+          import json, pathlib, subprocess
+          manifest = json.loads(pathlib.Path("lake-manifest.json").read_text())
+          for package in manifest["packages"]:
+              path = pathlib.Path(manifest["packagesDir"]) / package["name"]
+              sha = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+              if sha != package["rev"]:
+                  raise SystemExit(f"{path}: expected {package['rev']}, found {sha}")
+              print(f"{package['name']} {sha}")
+          PY
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          rm -rf "$MATHLIB_CACHE_DIR"
+          df -h .
+
+      - name: Compile all three project libraries from source
+        run: |
+          rm -rf .lake/build
+          lake build Twilight TwilightExtensions ABCFormal 2>&1 | tee verification/build.log
+          test -s .lake/build/lib/lean/ABCFormal/FermiGas.olean
+          # The sources compile without warnings; a new warning fails the check.
+          if grep -n -E '^(warning|error):' verification/build.log; then exit 1; fi
+
+      - name: Check transitive axioms for every project module
+        run: lake env lean FullPaperAudit.lean 2>&1 | tee verification/full-paper-audit.log
+
+      - name: Resolve the index of the article and the statement map
+        run: |
+          lake env lean StatementAudit.lean 2>&1 | tee verification/statement-audit.log
+          python3 scripts/verify_statement_map.py 2>&1 | tee verification/map-audit.log
+          test -s verification/statement-types.txt
+          # The committed copy of the statement types must be the one the compiler produces.
+          git diff --exit-code -- verification/statement-types.txt
+
+      - name: Check the model-specific audit files
+        run: |
+          lake env lean ABCAudit.lean 2>&1 | tee verification/abc-audit.log
+          lake env lean MovingAudit.lean 2>&1 | tee verification/moving-audit.log
+          lake env lean verification/SquareWindow.lean 2>&1 | tee verification/square-window.log
+
+      - name: Save verification records
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lean-4.36-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            verification/*.log
+            verification/*-commit*.txt
+            verification/toolchain.txt
+            verification/statement-map.tsv
+            verification/article-index.tsv
+            verification/statement-types.txt
